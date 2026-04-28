@@ -1,0 +1,19 @@
+# Environments
+.env
+.venv
+env/
+venv/
+__pycache__/
+*.pyc
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated BT files
+Instance-Specific-Local-BTs/

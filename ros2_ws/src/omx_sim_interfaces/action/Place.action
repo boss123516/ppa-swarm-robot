@@ -1,0 +1,12 @@
+# Place action: move a robot directly to a target joint command.
+# joints order: [J1, J2, J3, J4, J5, Gripper]
+int32 robot_id
+float64[] joints
+float64 duration
+---
+# Result
+bool success
+string message
+---
+# Feedback
+string status

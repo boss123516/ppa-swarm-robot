@@ -1,0 +1,68 @@
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# ROS2 build files
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+*/build/
+*/install/
+*/log/
+
+# Runtime / generated files
+*.bag
+*.db3
+*.mp4
+*.avi
+*.log
+
+# Generated BT files
+Instance-Specific-Local-BTs/
+*/Instance-Specific-Local-BTs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs / archives / trash
+*.log
+*.LOG
+*.txt
+*.TXT
+*.zip
+Move
+
+# Secrets
+.env
+*.key
+
+# Python cache/env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ROS2 build outputs
+build/
+install/
+log/
+*/build/
+*/install/
+*/log/
+
+# Generated BT outputs
+Instance-Specific-Local-BTs/
+*/Instance-Specific-Local-BTs/
