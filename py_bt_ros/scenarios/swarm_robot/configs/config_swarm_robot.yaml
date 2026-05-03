@@ -1,3 +1,17 @@
+# scenario:
+#   environment: scenarios.swarm_robot
+
+# agent:
+#   namespaces: "/robot_1"
+#   behavior_tree_xml: "default_bt.xml"
+
+# bt_runner:
+#   bt_tick_rate: 2.0
+#   bt_visualiser:
+#     enabled: False
+#     screen_width: 600
+#     screen_height: 600
+#   profiling_mode: False
 scenario:
   environment: scenarios.swarm_robot
 
@@ -8,7 +22,11 @@ agent:
 bt_runner:
   bt_tick_rate: 1.0
   bt_visualiser:
-    enabled: True
+    enabled: False
     screen_width: 600
     screen_height: 600
   profiling_mode: False
+
+swarm:
+  robots: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  allocation_rounds: 8

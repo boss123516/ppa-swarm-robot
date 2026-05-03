@@ -1,35 +1,15 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <root BTCPP_format="4">
-  <BehaviorTree ID="swarm_robot_identical_bt">
+  <BehaviorTree ID="IdenticalBT">
     <Sequence>
-      
-    
-      <ContributionCheck/>
-      
-    
-      <FindContributableCube/>
-      
-    
+      <SelectContributableCube/>
       <AllocationCheck/>
-      
-    
-      <Reach zone="{cube_current_zone}"/>
-      
-    
-      <Pick cube="{target_cube}"/>
-      
-    
-      <Reach zone="{closer_zone}"/>
-      
-    
-      <Place zone="{closer_zone}"/>
-      
-    
-      <ReturnHome/>
-      
-  
+      <Sequence>
+        <Reach zone="{cube_current_zone}"/>
+        <Pick cube="{target_cube}"/>
+        <Reach zone="{closer_zone}"/>
+        <Place zone="{closer_zone}"/>
+      </Sequence>
     </Sequence>
-    
-
   </BehaviorTree>
 </root>

@@ -15,6 +15,7 @@ Usage:
 import sys
 import os
 import threading
+import time
 
 import rclpy
 from rclpy.node import Node
@@ -206,16 +207,20 @@ class BTActionServer(Node):
                 )
 
                 return r
+        settle_time = 0.5
 
         self.get_logger().info(
-            f"BT sequence complete: robot={robot_id}"
+            f"BT sequence complete: robot={robot_id}, "
+            f"settling for {settle_time:.1f}s before SUCCESS"
         )
+
+        time.sleep(settle_time)
 
         goal_handle.succeed()
 
         r = result_type.Result()
         r.success = True
-        r.message = "OK"
+        r.message = "OK_AFTER_FULL_SEQUENCE"
         return r
             # ── 각 Action 핸들러 ─────────────────────────────────────
     def _handle_pick(self, goal_handle):

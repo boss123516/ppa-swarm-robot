@@ -18,7 +18,7 @@ import numpy as np
 import time
 import argparse
 import json
-
+import os
 
 # ──────────────────────────────────────────────
 # Configuration
@@ -27,51 +27,130 @@ SCENE_XML = "multi_robot_scene.xml"
 CELL_SIZE = 0.4
 
 
+def _read_grid_size() -> int:
+    """
+    Read grid size from environment.
+
+    Preferred:
+        OMX_GRID_SIZE
+
+    Fallback:
+        GRID_SIZE
+
+    Default:
+        4
+    """
+    raw = os.getenv("OMX_GRID_SIZE") or os.getenv("GRID_SIZE") or "4"
+
+    try:
+        grid_size = int(raw)
+    except ValueError as exc:
+        raise ValueError(
+            f"Invalid grid size value: {raw}. "
+            "Use an integer such as 4, 5, 6, or 7."
+        ) from exc
+
+    if grid_size < 2:
+        raise ValueError("GRID_SIZE must be at least 2.")
+
+    return grid_size
+
+
+GRID_SIZE = _read_grid_size()
+ROBOT_GRID_SIZE = GRID_SIZE - 1
+TOTAL_ZONES = GRID_SIZE * GRID_SIZE
+TOTAL_ROBOTS = ROBOT_GRID_SIZE * ROBOT_GRID_SIZE
+
 # ──────────────────────────────────────────────
 # Grid layout helpers
 # ──────────────────────────────────────────────
 def zone_center(zone_id: int) -> tuple[float, float]:
     """
-    4x4 grid의 zone 번호를 MuJoCo 좌표계 중심점으로 변환.
+    d x d grid의 zone 번호를 MuJoCo 좌표계 중심점으로 변환.
 
-    zone layout:
-        1  2  3  4
-        5  6  7  8
-        9 10 11 12
-       13 14 15 16
+    Zone numbering:
+        row-major order
 
-    MuJoCo 좌표:
-        x: 0.2, 0.6, 1.0, 1.4
-        y: 1.4, 1.0, 0.6, 0.2
+    4x4 example:
+         1  2  3  4
+         5  6  7  8
+         9 10 11 12
+        13 14 15 16
     """
+    zone_id = int(zone_id)
+
+    if zone_id < 1 or zone_id > TOTAL_ZONES:
+        raise ValueError(
+            f"zone_id out of range: zone_id={zone_id}, "
+            f"valid=1~{TOTAL_ZONES}, GRID_SIZE={GRID_SIZE}"
+        )
+
     idx = zone_id - 1
-    col = idx % 4
-    row = idx // 4
+    col = idx % GRID_SIZE
+    row = idx // GRID_SIZE
 
     x = col * CELL_SIZE + CELL_SIZE / 2
-    y = (3 - row) * CELL_SIZE + CELL_SIZE / 2
+    y = (GRID_SIZE - 1 - row) * CELL_SIZE + CELL_SIZE / 2
+
     return x, y
 
 
 def robot_position(robot_id: int) -> tuple[float, float]:
+    """
+    d x d zone grid에서 robot base 좌표 계산.
+
+    d x d zones이면 robot은 (d-1) x (d-1)로 배치된다.
+    """
+    robot_id = int(robot_id)
+
+    if robot_id < 1 or robot_id > TOTAL_ROBOTS:
+        raise ValueError(
+            f"robot_id out of range: robot_id={robot_id}, "
+            f"valid=1~{TOTAL_ROBOTS}, GRID_SIZE={GRID_SIZE}"
+        )
+
     idx = robot_id - 1
-    col = idx % 3
-    row = idx // 3
+    col = idx % ROBOT_GRID_SIZE
+    row = idx // ROBOT_GRID_SIZE
 
     x = (col + 1) * CELL_SIZE
-    y = (3 - row) * CELL_SIZE
+    y = (GRID_SIZE - 1 - row) * CELL_SIZE
+
     return x, y
 
 
 def robot_adjacent_zones(robot_id: int) -> list[int]:
+    """
+    robot_id가 접근 가능한 2x2 zone block을 반환한다.
+
+    4x4 example:
+        R1 -> [1, 2, 5, 6]
+        R9 -> [11, 12, 15, 16]
+
+    5x5 example:
+        R1  -> [1, 2, 6, 7]
+        R16 -> [19, 20, 24, 25]
+    """
+    robot_id = int(robot_id)
+
+    if robot_id < 1 or robot_id > TOTAL_ROBOTS:
+        raise ValueError(
+            f"robot_id out of range: robot_id={robot_id}, "
+            f"valid=1~{TOTAL_ROBOTS}, GRID_SIZE={GRID_SIZE}"
+        )
+
     idx = robot_id - 1
-    col = idx % 3
-    row = idx // 3
+    col = idx % ROBOT_GRID_SIZE
+    row = idx // ROBOT_GRID_SIZE
 
-    top_left = row * 4 + col + 1
-    return [top_left, top_left + 1, top_left + 4, top_left + 5]
+    top_left = row * GRID_SIZE + col + 1
 
-
+    return [
+        top_left,
+        top_left + 1,
+        top_left + GRID_SIZE,
+        top_left + GRID_SIZE + 1,
+    ]
 # ──────────────────────────────────────────────
 # Robot Controller
 # ──────────────────────────────────────────────
@@ -199,8 +278,11 @@ class SimManager:
         print("=" * 50)
         print("  Multi-Robot Simulation Manager")
         print("=" * 50)
+        print(f"  GRID_SIZE: {GRID_SIZE}")
+        print(f"  TOTAL_ZONES: {TOTAL_ZONES}")
+        print(f"  TOTAL_ROBOTS: {TOTAL_ROBOTS}")
         print(f"  Actuators: {self.model.nu}")
-        print(f"  Bodies: {self.model.nbody}")
+        print(f"  Bodies: {self.model.nbody}")        
         print(f"  Objects in zones: {list(self.zone_objects.items())}")
         print(f"  Hidden objects: {self._hidden_objects}")
         print()
@@ -208,12 +290,20 @@ class SimManager:
     
     def _init_zone_colors(self) -> None:
         """
-        zone_1 ~ zone_16의 원래 색을 저장한다.
-        goal 표시를 위해 zone 색을 바꿨다가 나중에 복원할 수 있게 하기 위함.
-        """
-        self._zone_original_rgba = {}
+        zone_1 ~ zone_N의 원래 색을 저장한다.
 
-        for zone_id in range(1, 17):
+        goal 표시를 위해 zone 색을 바꿨다가,
+        다음 task가 들어왔을 때 원래 색으로 복원할 수 있게 하기 위함이다.
+
+        여기서 N은 TOTAL_ZONES이다.
+        예:
+            GRID_SIZE=4 -> zone_1 ~ zone_16
+            GRID_SIZE=5 -> zone_1 ~ zone_25
+            GRID_SIZE=7 -> zone_1 ~ zone_49
+        """
+
+        self._zone_original_rgba = {}
+        for zone_id in range(1, TOTAL_ZONES + 1):
             geom_name = f"zone_{zone_id}"
             geom_id = mujoco.mj_name2id(
                 self.model,
@@ -895,9 +985,8 @@ def demo_multi(sim: SimManager):
     - obj_task2 at zone 6
     - obj_task3 at zone 16
     """
-    for rid in range(1, 10):
+    for rid in range(1, TOTAL_ROBOTS + 1):
         sim.add_robot(rid)
-
     # Dynamic spawn for demo
     sim.spawn_object_at_zone(1)
     sim.spawn_object_at_zone(6)

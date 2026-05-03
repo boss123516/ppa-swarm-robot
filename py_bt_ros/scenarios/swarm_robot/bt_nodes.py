@@ -8,8 +8,7 @@ py_bt_ros용 swarm_robot scenario 노드 정의.
     XML tag를 실제 Python BT node로 연결한다.
 
 사용 XML 예:
-    <ContributionCheck/>
-    <FindContributableCube/>
+    <SelectContributableCube/>
     <AllocationCheck/>
     <Reach zone="{cube_current_zone}"/>
     <Pick cube="{target_cube}"/>
@@ -17,10 +16,12 @@ py_bt_ros용 swarm_robot scenario 노드 정의.
     <Place zone="{closer_zone}"/>
 
 중요 설계:
+    - SelectContributableCube는 기존 contribution checking과 cube selection을 통합한 노드다.
     - Reach는 semantic node다. 실제 ROS Action을 보내지 않는다.
     - 실제 이동은 Pick / Place 내부 low-level sequence가 담당한다.
     - Pick은 /bt/pick BTPick action을 호출한다.
     - Place는 /bt/place BTPlace action을 호출한다.
+    - Place 성공 시점에 next_move와 local assignment를 clear한다.
     - 각 py_bt_ros process는 하나의 robot namespace로 실행된다.
       예: --ns /robot_3 → robot_id = 3
 """
@@ -28,6 +29,7 @@ py_bt_ros용 swarm_robot scenario 노드 정의.
 from __future__ import annotations
 
 import json
+import os
 from typing import Any
 
 from std_msgs.msg import String
@@ -49,19 +51,66 @@ from omx_sim_interfaces.action import BTPick, BTPlace
 
 
 # ---------------------------------------------------------------------
+# Grid configuration
+# ---------------------------------------------------------------------
+def _read_grid_size() -> int:
+    """
+    Read grid size from environment.
+
+    Preferred:
+        OMX_GRID_SIZE
+
+    Fallback:
+        GRID_SIZE
+
+    Default:
+        4
+    """
+    raw = os.getenv("OMX_GRID_SIZE") or os.getenv("GRID_SIZE") or "4"
+
+    try:
+        grid_size = int(raw)
+    except ValueError as exc:
+        raise ValueError(
+            f"Invalid grid size value: {raw}. "
+            "Use an integer such as 4, 5, 6, or 7."
+        ) from exc
+
+    if grid_size < 2:
+        raise ValueError("GRID_SIZE must be at least 2.")
+
+    return grid_size
+
+
+GRID_SIZE = _read_grid_size()
+TOTAL_ZONES = GRID_SIZE * GRID_SIZE
+TOTAL_ROBOTS = (GRID_SIZE - 1) ** 2
+
+
+# ---------------------------------------------------------------------
+# Allocation timing policy
+# ---------------------------------------------------------------------
+# AllocationCheck에서 next_move proposal을 모으기 위해 기다리는 tick 수.
+# bt_tick_rate=1.0이면 2 tick = 약 2초.
+ALLOCATION_ANNOUNCE_TICKS = 2
+
+# winner가 Place/Home까지 끝난 뒤, loser들이 바로 다음 allocation으로 들어가지 않고
+# topic/sim_state 정리 시간을 확보하기 위한 cooldown tick 수.
+POST_WINNER_COOLDOWN_TICKS = 2
+
+
+# ---------------------------------------------------------------------
 # py_bt_ros XML tag 등록
 # ---------------------------------------------------------------------
 CUSTOM_ACTION_NODES = [
-    "FindContributableCube",
+    "SelectContributableCube",
     "Reach",
     "Pick",
     "Place",
-    "ReturnHome",
     "ClearPlannedMove",
 ]
 
 CUSTOM_CONDITION_NODES = [
-    "ContributionCheck",
     "AllocationCheck",
 ]
 
@@ -72,9 +121,6 @@ BTNodeList.CONDITION_NODES.extend(CUSTOM_CONDITION_NODES)
 # ---------------------------------------------------------------------
 # Grid utility
 # ---------------------------------------------------------------------
-GRID_SIZE = 4
-
-
 def robot_id_from_agent(agent) -> int:
     """
     agent.ros_namespace 또는 agent.agent_id에서 robot_id 추출.
@@ -101,15 +147,28 @@ def robot_id_from_agent(agent) -> int:
 
 def get_reachable_zones(robot_id: int, grid_size: int = GRID_SIZE) -> list[int]:
     """
-    4x4 zone grid, 3x3 robot grid 기준 reachable zones 계산.
+    d x d zone grid, (d-1) x (d-1) robot grid 기준 reachable zones 계산.
 
-    R1: [1,2,5,6]
-    R2: [2,3,6,7]
-    ...
-    R9: [11,12,15,16]
+    4x4 기준 예:
+        R1: [1, 2, 5, 6]
+        R2: [2, 3, 6, 7]
+        ...
+        R9: [11, 12, 15, 16]
+
+    5x5 기준:
+        R1: [1, 2, 6, 7]
+        ...
+        R16: [19, 20, 24, 25]
     """
     d = grid_size
     robot_grid_size = d - 1
+    total_robots = robot_grid_size * robot_grid_size
+
+    if robot_id < 1 or robot_id > total_robots:
+        raise ValueError(
+            f"robot_id out of range: robot_id={robot_id}, "
+            f"valid=1~{total_robots}, GRID_SIZE={d}"
+        )
 
     idx = robot_id - 1
     row = idx // robot_grid_size
@@ -126,8 +185,16 @@ def get_reachable_zones(robot_id: int, grid_size: int = GRID_SIZE) -> list[int]:
 
 
 def zone_to_rc(zone: int, grid_size: int = GRID_SIZE) -> tuple[int, int]:
-    row = (zone - 1) // grid_size
-    col = (zone - 1) % grid_size
+    d = grid_size
+    max_zone = d * d
+
+    if zone < 1 or zone > max_zone:
+        raise ValueError(
+            f"zone out of range: zone={zone}, valid=1~{max_zone}, GRID_SIZE={d}"
+        )
+
+    row = (zone - 1) // d
+    col = (zone - 1) % d
     return row, col
 
 
@@ -145,11 +212,13 @@ def get_neighbor_robots(robot_id: int, grid_size: int = GRID_SIZE) -> list[int]:
     total_robots = (grid_size - 1) ** 2
 
     neighbors = []
+
     for other_id in range(1, total_robots + 1):
         if other_id == robot_id:
             continue
 
         other_zones = set(get_reachable_zones(other_id, grid_size))
+
         if my_zones & other_zones:
             neighbors.append(other_id)
 
@@ -159,6 +228,7 @@ def get_neighbor_robots(robot_id: int, grid_size: int = GRID_SIZE) -> list[int]:
 def normalize_xml_var(value: Any) -> str:
     """
     XML attribute 값 정규화.
+
     예:
         "{cube_current_zone}" → "cube_current_zone"
     """
@@ -202,8 +272,10 @@ def ensure_swarm_context(agent, blackboard) -> dict:
         try:
             data = json.loads(msg.data)
             cube_states = data.get("cube_states", {})
+
             if cube_states:
                 ctx["cube_states"] = cube_states
+
         except Exception as e:
             print(f"[swarm_robot] /sim_state parse error: {e}")
 
@@ -215,7 +287,7 @@ def ensure_swarm_context(agent, blackboard) -> dict:
     )
 
     # /robot_i/next_move subscribers
-    for rid in range(1, 10):
+    for rid in range(1, TOTAL_ROBOTS + 1):
         def _make_cb(robot_id_for_cb: int):
             def _on_next_move(msg: String):
                 try:
@@ -243,7 +315,12 @@ def ensure_swarm_context(agent, blackboard) -> dict:
         )
 
     blackboard["__swarm_ctx"] = ctx
-    print(f"[swarm_robot] context initialized for robot_id={robot_id}")
+
+    print(
+        f"[swarm_robot] context initialized for robot_id={robot_id}, "
+        f"GRID_SIZE={GRID_SIZE}, TOTAL_ROBOTS={TOTAL_ROBOTS}"
+    )
+
     return ctx
 
 
@@ -273,8 +350,6 @@ def publish_next_move(agent, blackboard):
         "target_cube": str(target_cube),
         "current_zone": int(current_zone),
         "closer_zone": int(closer_zone),
-        # MRTA cost는 나중에 MRTA 모듈에서 계산.
-        # 지금은 topic 구조 검증용으로 0 고정.
         "cost": 0,
     }
 
@@ -282,6 +357,8 @@ def publish_next_move(agent, blackboard):
     msg.data = json.dumps(data)
 
     ctx["next_move_pub"].publish(msg)
+
+    # 자기 자신은 callback 지연 없이 local ctx에도 바로 반영
     ctx["next_moves"][robot_id] = data
 
 
@@ -321,19 +398,54 @@ def clear_assignment(agent, blackboard):
             del blackboard[key]
 
 
+def begin_post_execution_cooldown(blackboard) -> None:
+    """
+    Pick/Place execution이 끝난 직후 바로 다음 allocation으로 들어가지 않도록
+    현재 robot의 local blackboard에 cooldown tick을 설정한다.
+
+    이 cooldown은 winner 자신에게 적용된다.
+    loser들은 blocked_by_robot의 winner next_move가 false가 된 뒤
+    별도 blocked_wait_ticks로 cooldown을 가진다.
+    """
+    blackboard["post_execution_cooldown_ticks"] = POST_WINNER_COOLDOWN_TICKS
+
+
 def find_contributable_cube(agent, blackboard):
     """
     현재 robot이 옮길 수 있는 cube와 closer_zone을 찾는다.
 
-    Returns:
-        (cube_id, current_zone, closer_zone) 또는 None
+    추가된 핵심 로직:
+        1. held_by/status가 있는 cube는 selection 대상에서 제외
+        2. closer_zone 후보가 이미 다른 cube의 current zone이면 제외
+        3. 자기 cube의 current zone은 점유 검사에서 예외 처리
     """
     ctx = ensure_swarm_context(agent, blackboard)
+
     robot_id = ctx["robot_id"]
     cube_states = ctx["cube_states"]
     reachable_zones = get_reachable_zones(robot_id)
 
     for cube_id, state in cube_states.items():
+        # -------------------------------------------------------------
+        # 0. 현재 cube가 다른 robot에게 들려 있으면 skip
+        # -------------------------------------------------------------
+        held_by = state.get("held_by", None)
+        status = state.get("status", "idle")
+
+        if held_by is not None:
+            print(
+                f"[find_contributable_cube] R{robot_id}: "
+                f"skip {cube_id}, held_by=R{held_by}, status={status}"
+            )
+            continue
+
+        if status in ["held", "moving", "picked"]:
+            print(
+                f"[find_contributable_cube] R{robot_id}: "
+                f"skip {cube_id}, status={status}"
+            )
+            continue
+
         current = int(state["current"])
         goal = int(state["goal"])
 
@@ -343,14 +455,59 @@ def find_contributable_cube(agent, blackboard):
         if current == goal:
             continue
 
+        # -------------------------------------------------------------
+        # 1. 다른 cube들이 이미 점유 중인 zone 계산
+        #    단, 현재 옮기려는 자기 cube는 제외
+        # -------------------------------------------------------------
+        occupied_zones = set()
+
+        for other_cube_id, other_state in cube_states.items():
+            if other_cube_id == cube_id:
+                continue
+
+            other_held_by = other_state.get("held_by", None)
+            other_status = other_state.get("status", "idle")
+
+            # 다른 cube가 들려 있으면 실제 zone에 놓여 있는 상태가 아니므로
+            # occupied zone으로 보지 않는다.
+            if other_held_by is not None:
+                continue
+
+            if other_status in ["held", "moving", "picked"]:
+                continue
+
+            try:
+                other_current = int(other_state["current"])
+            except Exception:
+                continue
+
+            occupied_zones.add(other_current)
+
+        # -------------------------------------------------------------
+        # 2. 기존 contribution 판단
+        # -------------------------------------------------------------
         current_dist = manhattan_distance(current, goal)
 
         candidate_zones = []
+
         for zone in reachable_zones:
             if zone == current:
                 continue
 
+            # ---------------------------------------------------------
+            # 추가 핵심:
+            # 이미 다른 cube가 있는 zone에는 place하지 않는다.
+            # ---------------------------------------------------------
+            if zone in occupied_zones:
+                print(
+                    f"[find_contributable_cube] R{robot_id}: "
+                    f"skip candidate zone {zone} for {cube_id}, "
+                    f"occupied by another cube"
+                )
+                continue
+
             dist = manhattan_distance(zone, goal)
+
             if dist < current_dist:
                 candidate_zones.append((dist, zone))
 
@@ -364,107 +521,28 @@ def find_contributable_cube(agent, blackboard):
 
     return None
 
-
 # ---------------------------------------------------------------------
 # Conditions
 # ---------------------------------------------------------------------
-class ContributionCheck(Node):
-    """
-    현재 robot이 이번 decision cycle에서 기여 가능한지 검사.
-
-    조건:
-        1. 내 reachable zone에 cube가 있음
-        2. 그 cube가 goal에 아직 도달하지 않음
-        3. 내가 goal에 더 가까운 zone으로 옮길 수 있음
-
-    추가:
-        AllocationCheck에서 밀린 robot은 blocked_by_robot을 기록한다.
-        blocked_by_robot의 next_move가 아직 valid이면 이 로봇은 재할당하지 않고 대기한다.
-    """
-
-    def __init__(self, name, agent):
-        super().__init__(name)
-        self.type = "Condition"
-        self.robot_id = robot_id_from_agent(agent)
-
-    async def run(self, agent, blackboard):
-        ctx = ensure_swarm_context(agent, blackboard)
-
-        # AllocationCheck에서 패배한 로봇은 winner가 끝날 때까지 대기한다.
-        blocked_by = blackboard.get("blocked_by_robot")
-        if blocked_by is not None:
-            blocked_by = int(blocked_by)
-            winner_move = ctx["next_moves"].get(blocked_by)
-
-            if winner_move is not None and winner_move.get("valid", False):
-                print(
-                    f"[ContributionCheck] R{self.robot_id} blocked by "
-                    f"R{blocked_by}, waiting..."
-                )
-                self.status = Status.RUNNING
-                blackboard[self.name] = {"status": self.status, "is_expanded": False}
-                return self.status
-
-            # winner next_move가 아직 callback으로 안 들어왔거나,
-            # clear 반영 타이밍이 애매할 수 있으므로 최소 몇 tick 더 대기한다.
-            wait_key = "blocked_wait_ticks"
-            wait_ticks = int(blackboard.get(wait_key, 0))
-
-            if wait_ticks < 2:
-                blackboard[wait_key] = wait_ticks + 1
-                print(
-                    f"[ContributionCheck] R{self.robot_id} blocked by "
-                    f"R{blocked_by}, grace wait {wait_ticks + 1}/2"
-                )
-                self.status = Status.RUNNING
-                blackboard[self.name] = {"status": self.status, "is_expanded": False}
-                return self.status
-
-            print(
-                f"[ContributionCheck] R{self.robot_id}: "
-                f"unblocked from R{blocked_by}"
-            )
-            if "blocked_by_robot" in blackboard:
-                del blackboard["blocked_by_robot"]
-            if wait_key in blackboard:
-                del blackboard[wait_key]
-
-        if not ctx["cube_states"]:
-            self.status = Status.RUNNING
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
-            return self.status
-
-        found = find_contributable_cube(agent, blackboard)
-
-        if found is None:
-            self.status = Status.FAILURE
-        else:
-            self.status = Status.SUCCESS
-
-        blackboard[self.name] = {"status": self.status, "is_expanded": False}
-        return self.status
-
-
 class AllocationCheck(Node):
     """
-    ROS topic으로 공유된 /robot_i/next_move 후보들을 보고
-    이번 cycle에서 실제로 실행할 robot을 결정한다.
+    /robot_i/next_move 후보들을 보고 이번 cycle에서 실제 실행할 robot을 결정한다.
+
+    디버깅용 단순 정책:
+        conflict group 안에서 robot_id가 가장 낮은 robot이 winner.
 
     Conflict 기준:
         1. 같은 target_cube를 목표로 함
         2. 같은 current_zone에서 pick하려 함
         3. 같은 closer_zone에 place하려 함
 
-    임시 할당 정책:
-        conflict group 안에서 robot_id가 가장 낮은 robot이 winner.
-
     Winner:
         SUCCESS 반환 → Reach/Pick/Place 실행
 
     Loser:
-        내 next_move와 local assignment를 지움
-        blocked_by_robot을 기록
-        RUNNING 반환 → winner가 끝날 때까지 대기
+        내 next_move와 local assignment를 clear
+        blocked_by_robot에 winner 기록
+        RUNNING 반환 → winner가 끝날 때까지 SelectContributableCube에서 대기
     """
 
     def __init__(self, name, agent):
@@ -472,6 +550,8 @@ class AllocationCheck(Node):
         self.type = "Condition"
         self.robot_id = robot_id_from_agent(agent)
         self.neighbors = get_neighbor_robots(self.robot_id)
+
+        print(f"[AllocationCheck] R{self.robot_id} neighbors={self.neighbors}")
 
     async def run(self, agent, blackboard):
         ctx = ensure_swarm_context(agent, blackboard)
@@ -481,35 +561,53 @@ class AllocationCheck(Node):
         my_closer = blackboard.get("closer_zone")
 
         if my_cube is None or my_current is None or my_closer is None:
+            print(
+                f"[AllocationCheck] R{self.robot_id}: missing assignment "
+                f"cube={my_cube}, current={my_current}, closer={my_closer}"
+            )
+
             self.status = Status.FAILURE
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
             return self.status
 
         my_current = int(my_current)
         my_closer = int(my_closer)
 
-        # 내 후보를 /robot_i/next_move로 먼저 publish
+        # -------------------------------------------------------------
+        # 1. 내 후보 next_move publish
+        # -------------------------------------------------------------
         publish_next_move(agent, blackboard)
 
-        # 모든 로봇이 /robot_i/next_move를 publish하고,
-        # ROS callback이 서로의 후보를 받을 시간을 주기 위해 몇 tick 대기한다.
+        # -------------------------------------------------------------
+        # 2. 다른 robot들의 next_move callback 수신 대기
+        # -------------------------------------------------------------
         announce_key = "allocation_announce_count"
         announce_count = int(blackboard.get(announce_key, 0))
 
-        if announce_count < 2:
+        if announce_count < ALLOCATION_ANNOUNCE_TICKS:
             blackboard[announce_key] = announce_count + 1
 
             print(
                 f"[AllocationCheck] R{self.robot_id} announces "
                 f"cube={my_cube}, current={my_current}, closer={my_closer}, "
-                f"wait {announce_count + 1}/2"
+                f"wait {announce_count + 1}/{ALLOCATION_ANNOUNCE_TICKS}"
             )
 
             self.status = Status.RUNNING
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
             return self.status
 
+        # -------------------------------------------------------------
+        # 3. 기존 방식으로 conflict group 구성
+        # -------------------------------------------------------------
         conflict_robot_ids = [self.robot_id]
+        conflict_reasons = {}
 
         for neighbor_id in self.neighbors:
             neighbor_move = ctx["next_moves"].get(neighbor_id)
@@ -534,12 +632,32 @@ class AllocationCheck(Node):
             same_current_zone = neighbor_current == my_current
             same_closer_zone = neighbor_closer == my_closer
 
-            if same_cube or same_current_zone or same_closer_zone:
+            reasons = []
+
+            if same_cube:
+                reasons.append("same_cube")
+
+            if same_current_zone:
+                reasons.append("same_current_zone")
+
+            if same_closer_zone:
+                reasons.append("same_closer_zone")
+
+            if reasons:
                 conflict_robot_ids.append(int(neighbor_id))
+                conflict_reasons[int(neighbor_id)] = {
+                    "reasons": reasons,
+                    "neighbor_cube": neighbor_cube,
+                    "neighbor_current": neighbor_current,
+                    "neighbor_closer": neighbor_closer,
+                }
 
         conflict_robot_ids = sorted(set(conflict_robot_ids))
         winner_id = min(conflict_robot_ids)
 
+        # -------------------------------------------------------------
+        # 4. 내가 winner이면 실행 허용
+        # -------------------------------------------------------------
         if winner_id == self.robot_id:
             blackboard[announce_key] = 0
 
@@ -547,35 +665,58 @@ class AllocationCheck(Node):
                 print(
                     f"[AllocationCheck] R{self.robot_id} wins allocation: "
                     f"cube={my_cube}, current={my_current}, closer={my_closer}, "
-                    f"group={conflict_robot_ids}"
+                    f"group={conflict_robot_ids}, reasons={conflict_reasons}"
+                )
+            else:
+                print(
+                    f"[AllocationCheck] R{self.robot_id} no conflict: "
+                    f"cube={my_cube}, current={my_current}, closer={my_closer}"
                 )
 
             self.status = Status.SUCCESS
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
             return self.status
 
+        # -------------------------------------------------------------
+        # 5. 내가 loser이면 winner 끝날 때까지 blocked
+        # -------------------------------------------------------------
         print(
             f"[AllocationCheck] R{self.robot_id} loses allocation: "
             f"winner=R{winner_id}, cube={my_cube}, "
             f"current={my_current}, closer={my_closer}, "
-            f"group={conflict_robot_ids}"
+            f"group={conflict_robot_ids}, reasons={conflict_reasons}"
         )
 
         clear_assignment(agent, blackboard)
+
         blackboard["blocked_by_robot"] = int(winner_id)
         blackboard["blocked_wait_ticks"] = 0
 
         self.status = Status.RUNNING
-        blackboard[self.name] = {"status": self.status, "is_expanded": False}
+        blackboard[self.name] = {
+            "status": self.status,
+            "is_expanded": False,
+        }
         return self.status
 
 
 # ---------------------------------------------------------------------
 # Actions
 # ---------------------------------------------------------------------
-class FindContributableCube(Node):
+class SelectContributableCube(Node):
     """
-    기여 가능한 cube를 찾아 blackboard에 기록.
+    Local contribution-selection node.
+
+    역할:
+        1. 현재 robot이 post execution cooldown 중이면 대기한다.
+        2. AllocationCheck에서 패배한 robot이면 winner가 끝날 때까지 대기한다.
+        3. winner가 끝난 뒤에도 몇 tick 더 기다려 topic/sim_state 정리 시간을 확보한다.
+        4. 현재 robot이 기여 가능한 cube를 찾는다.
+        5. 선택된 cube와 closer_zone을 blackboard에 기록한다.
+        6. /robot_i/next_move로 후보 move를 publish한다.
 
     Writes:
         blackboard["target_cube"]
@@ -589,8 +730,114 @@ class FindContributableCube(Node):
         self.robot_id = robot_id_from_agent(agent)
 
     async def run(self, agent, blackboard):
-        # 이미 선택한 작업이 있으면 재선택하지 않고 유지한다.
-        # AllocationCheck에서 후보 publish 후 비교하는 동안 target이 흔들리는 것을 막는다.
+        ctx = ensure_swarm_context(agent, blackboard)
+
+        # -------------------------------------------------------------
+        # 0. 내가 방금 execution을 끝낸 winner인 경우 cooldown
+        # -------------------------------------------------------------
+        post_cooldown = int(blackboard.get("post_execution_cooldown_ticks", 0))
+
+        if post_cooldown > 0:
+            blackboard["post_execution_cooldown_ticks"] = post_cooldown - 1
+
+            # cooldown 중에는 next_move를 계속 invalid로 유지한다.
+            clear_next_move(agent, blackboard)
+
+            print(
+                f"[SelectContributableCube] R{self.robot_id}: "
+                f"post execution cooldown {post_cooldown} tick(s) remaining"
+            )
+
+            self.status = Status.RUNNING
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
+            return self.status
+
+        # -------------------------------------------------------------
+        # 1. AllocationCheck에서 패배한 robot은 winner가 끝날 때까지 대기
+        # -------------------------------------------------------------
+        blocked_by = blackboard.get("blocked_by_robot")
+
+        if blocked_by is not None:
+            blocked_by = int(blocked_by)
+            winner_move = ctx["next_moves"].get(blocked_by)
+
+            if winner_move is not None and winner_move.get("valid", False):
+                # winner가 아직 실행 중이거나 next_move를 유지하고 있으면 대기
+                clear_next_move(agent, blackboard)
+
+                print(
+                    f"[SelectContributableCube] R{self.robot_id} blocked by "
+                    f"R{blocked_by}, waiting for winner to finish..."
+                )
+
+                self.status = Status.RUNNING
+                blackboard[self.name] = {
+                    "status": self.status,
+                    "is_expanded": False,
+                }
+                return self.status
+
+            # winner next_move가 false/없음이 된 뒤에도
+            # topic/sim_state 정리 시간을 위해 몇 tick 더 대기한다.
+            wait_key = "blocked_wait_ticks"
+            wait_ticks = int(blackboard.get(wait_key, 0))
+
+            if wait_ticks < POST_WINNER_COOLDOWN_TICKS:
+                blackboard[wait_key] = wait_ticks + 1
+                clear_next_move(agent, blackboard)
+
+                print(
+                    f"[SelectContributableCube] R{self.robot_id} blocked by "
+                    f"R{blocked_by}, post-winner cooldown "
+                    f"{wait_ticks + 1}/{POST_WINNER_COOLDOWN_TICKS}"
+                )
+
+                self.status = Status.RUNNING
+                blackboard[self.name] = {
+                    "status": self.status,
+                    "is_expanded": False,
+                }
+                return self.status
+
+            # cooldown이 끝났으면 blocked 상태 해제.
+            # 단, 같은 tick에서 바로 새 후보를 찾지 않고 다음 tick부터 시작한다.
+            print(
+                f"[SelectContributableCube] R{self.robot_id}: "
+                f"unblocked from R{blocked_by}, retry next tick"
+            )
+
+            if "blocked_by_robot" in blackboard:
+                del blackboard["blocked_by_robot"]
+
+            if wait_key in blackboard:
+                del blackboard[wait_key]
+
+            clear_next_move(agent, blackboard)
+
+            self.status = Status.RUNNING
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
+            return self.status
+
+        # -------------------------------------------------------------
+        # 2. sim_state가 아직 들어오지 않았으면 대기
+        # -------------------------------------------------------------
+        if not ctx["cube_states"]:
+            self.status = Status.RUNNING
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
+            return self.status
+
+        # -------------------------------------------------------------
+        # 3. 이미 선택한 작업이 있으면 재선택하지 않고 유지
+        # -------------------------------------------------------------
         if (
             "target_cube" in blackboard
             and "cube_current_zone" in blackboard
@@ -599,21 +846,31 @@ class FindContributableCube(Node):
             publish_next_move(agent, blackboard)
 
             print(
-                f"[FindContributableCube] R{self.robot_id}: "
+                f"[SelectContributableCube] R{self.robot_id}: "
                 f"keep existing assignment "
                 f"{blackboard['target_cube']} "
-                f"{blackboard['cube_current_zone']} -> {blackboard['closer_zone']}"
+                f"{blackboard['cube_current_zone']} -> "
+                f"{blackboard['closer_zone']}"
             )
 
             self.status = Status.SUCCESS
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
             return self.status
 
+        # -------------------------------------------------------------
+        # 4. 기여 가능한 cube 탐색
+        # -------------------------------------------------------------
         found = find_contributable_cube(agent, blackboard)
 
         if found is None:
             self.status = Status.FAILURE
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
             return self.status
 
         cube_id, current_zone, closer_zone = found
@@ -625,22 +882,24 @@ class FindContributableCube(Node):
         publish_next_move(agent, blackboard)
 
         print(
-            f"[FindContributableCube] R{self.robot_id}: "
+            f"[SelectContributableCube] R{self.robot_id}: "
             f"{cube_id} {current_zone} -> {closer_zone}"
         )
 
         self.status = Status.SUCCESS
-        blackboard[self.name] = {"status": self.status, "is_expanded": False}
+        blackboard[self.name] = {
+            "status": self.status,
+            "is_expanded": False,
+        }
         return self.status
 
 
 class ClearPlannedMove(Node):
     """
-    Pick/Place/Home 복귀가 끝난 뒤
     내 next_move와 local assignment를 해제하는 노드.
 
-    현재 XML에서는 사용하지 않아도 된다.
-    XML에 <ClearPlannedMove/>를 넣을 경우를 대비해 Action 노드로 남겨둔다.
+    현재 high-level IdenticalBT에서는 기본적으로 사용하지 않는다.
+    필요할 경우 XML에 <ClearPlannedMove/>를 넣어 수동으로 assignment를 지울 수 있다.
     """
 
     def __init__(self, name, agent):
@@ -654,7 +913,10 @@ class ClearPlannedMove(Node):
         print(f"[ClearPlannedMove] R{self.robot_id}: cleared next_move")
 
         self.status = Status.SUCCESS
-        blackboard[self.name] = {"status": self.status, "is_expanded": False}
+        blackboard[self.name] = {
+            "status": self.status,
+            "is_expanded": False,
+        }
         return self.status
 
 
@@ -677,13 +939,21 @@ class Reach(Node):
 
         if zone is None:
             print(f"[Reach:SEMANTIC] R{self.robot_id}: missing {self.zone_key}")
+
             self.status = Status.FAILURE
-            blackboard[self.name] = {"status": self.status, "is_expanded": False}
+            blackboard[self.name] = {
+                "status": self.status,
+                "is_expanded": False,
+            }
             return self.status
 
         print(f"[Reach:SEMANTIC] R{self.robot_id}: target zone {zone}")
+
         self.status = Status.SUCCESS
-        blackboard[self.name] = {"status": self.status, "is_expanded": False}
+        blackboard[self.name] = {
+            "status": self.status,
+            "is_expanded": False,
+        }
         return self.status
 
 
@@ -704,6 +974,7 @@ class Pick(ActionWithROSAction):
             agent,
             (BTPick, "/bt/pick"),
         )
+
         self.robot_id = robot_id_from_agent(agent)
         self.cube_key = normalize_xml_var(cube or "target_cube")
 
@@ -713,7 +984,8 @@ class Pick(ActionWithROSAction):
 
         if zone is None or cube is None:
             print(
-                f"[Pick] R{self.robot_id}: missing cube_current_zone or {self.cube_key}"
+                f"[Pick] R{self.robot_id}: missing cube_current_zone "
+                f"or {self.cube_key}"
             )
             return None
 
@@ -742,7 +1014,10 @@ class Pick(ActionWithROSAction):
 
         msg = getattr(result, "message", "")
         print(f"[Pick:FAIL] R{self.robot_id}: {cube} at zone {zone}, msg={msg}")
+
+        begin_post_execution_cooldown(blackboard)
         clear_assignment(agent, blackboard)
+
         return Status.FAILURE
 
 
@@ -755,6 +1030,10 @@ class Place(ActionWithROSAction):
 
     실제 goal:
         BTPlace(robot_id, zone_id=closer_zone)
+
+    중요:
+        Place가 SUCCESS 되면 해당 robot의 next_move와 local assignment를 clear한다.
+        기존 ReturnHome 노드가 하던 assignment clear 역할을 여기서 수행한다.
     """
 
     def __init__(self, name, agent, zone=None):
@@ -763,6 +1042,7 @@ class Place(ActionWithROSAction):
             agent,
             (BTPlace, "/bt/place"),
         )
+
         self.robot_id = robot_id_from_agent(agent)
         self.zone_key = normalize_xml_var(zone or "closer_zone")
 
@@ -795,35 +1075,18 @@ class Place(ActionWithROSAction):
 
         if ok:
             print(f"[Place:SUCCESS] R{self.robot_id}: placed {cube} -> zone {zone}")
+
+            # Place/Home sequence가 끝난 직후 바로 다음 allocation으로 들어가지 않고
+            # topic/sim_state 정리 시간을 확보한다.
+            begin_post_execution_cooldown(blackboard)
+            clear_assignment(agent, blackboard)
+
             return Status.SUCCESS
-        
+
         msg = getattr(result, "message", "")
         print(f"[Place:FAIL] R{self.robot_id}: {cube} -> zone {zone}, msg={msg}")
+
+        begin_post_execution_cooldown(blackboard)
         clear_assignment(agent, blackboard)
+
         return Status.FAILURE
-    
-class ReturnHome(Node):
-    """
-    Place 이후 home 복귀 완료 시점에 assignment를 해제하는 노드.
-
-    현재 구조에서는 BTPlace low-level sequence가 place 이후 home 복귀까지 수행한다고 가정한다.
-    따라서 ReturnHome은 실제 ROS action을 추가로 보내지 않고,
-    Place가 SUCCESS 된 다음 tick에서 next_move와 local assignment를 clear한다.
-
-    나중에 /bt/home 또는 /bt/reach_home action이 생기면
-    이 노드를 ActionWithROSAction 기반으로 바꾸면 된다.
-    """
-
-    def __init__(self, name, agent):
-        super().__init__(name)
-        self.type = "Action"
-        self.robot_id = robot_id_from_agent(agent)
-
-    async def run(self, agent, blackboard):
-        print(f"[ReturnHome] R{self.robot_id}: home completed, clearing assignment")
-
-        clear_assignment(agent, blackboard)
-
-        self.status = Status.SUCCESS
-        blackboard[self.name] = {"status": self.status, "is_expanded": False}
-        return self.status

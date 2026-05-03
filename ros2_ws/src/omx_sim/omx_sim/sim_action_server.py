@@ -38,8 +38,9 @@ from sim_manager import (
     SimManager,
     update_robot_motion,
     start_waypoints,
+    GRID_SIZE,
+    TOTAL_ROBOTS,
 )
-
 import mujoco
 import mujoco.viewer
 
@@ -61,10 +62,17 @@ class SimActionServer(Node):
         )
         self.sim = SimManager(scene_path)
 
-        # Add all 9 robots
-        for rid in range(1, 10):
-            self.sim.add_robot(rid)
+        # Add all robots according to GRID_SIZE.
+        # 4x4 grid -> 9 robots
+        # 5x5 grid -> 16 robots
+        # 6x6 grid -> 25 robots
+        # 7x7 grid -> 36 robots
+        self.get_logger().info(
+            f"Adding robots: GRID_SIZE={GRID_SIZE}, TOTAL_ROBOTS={TOTAL_ROBOTS}"
+        )
 
+        for rid in range(1, TOTAL_ROBOTS + 1):
+            self.sim.add_robot(rid)
         # Thread lock for MuJoCo data access
         self._sim_lock = threading.RLock()
 
@@ -195,6 +203,30 @@ class SimActionServer(Node):
         diff = abs(self._normalize_angle(a) - self._normalize_angle(b))
         return min(diff, 2.0 * math.pi - diff)
 
+    def _is_home_motion(self, joints):
+        """
+        HOME motion은 특정 zone을 향하는 motion이 아니다.
+
+        기존 구조에서는 joints[0]만 보고 target_zone을 추정했기 때문에,
+        HOME step도 임의의 adjacent zone을 향하는 것으로 오해될 수 있었다.
+
+        Home 판정:
+            J1~J5가 거의 0이면 HOME 자세로 본다.
+            gripper 값은 open/closed 둘 다 허용한다.
+        """
+        if len(joints) != 6:
+            return False
+
+        eps = 1e-6
+
+        return (
+            abs(float(joints[0])) < eps
+            and abs(float(joints[1])) < eps
+            and abs(float(joints[2])) < eps
+            and abs(float(joints[3])) < eps
+            and abs(float(joints[4])) < eps
+        )
+
     # ──────────────────────────────────────────────
     # Joint request validation / target inference
     # ──────────────────────────────────────────────
@@ -306,20 +338,33 @@ class SimActionServer(Node):
                 validation_error,
             )
 
-        infer = self._infer_target_from_joint1(robot_id, joints[0])
-        cell_number = infer["cell"]
-        target_zone = infer["zone"]
-        ref_j1 = infer["ref_j1"]
-        distance = infer["distance"]
+        is_home_motion = self._is_home_motion(joints)
 
-        self.get_logger().info(
-            f"{action_name} request: Robot {robot_id} -> "
-            f"cell={cell_number}, zone={target_zone}, "
-            f"measured_j1={self._normalize_angle(joints[0]):.3f}, "
-            f"ref_j1={ref_j1:.3f}, dist={distance:.3f}, "
-            f"joints={joints}, duration={duration:.3f}s"
-        )
+        if is_home_motion:
+            cell_number = 0
+            target_zone = None
+            ref_j1 = 0.0
+            distance = 0.0
 
+            self.get_logger().info(
+                f"{action_name} request: Robot {robot_id} -> HOME motion, "
+                f"joints={joints}, duration={duration:.3f}s"
+            )
+
+        else:
+            infer = self._infer_target_from_joint1(robot_id, joints[0])
+            cell_number = infer["cell"]
+            target_zone = infer["zone"]
+            ref_j1 = infer["ref_j1"]
+            distance = infer["distance"]
+
+            self.get_logger().info(
+                f"{action_name} request: Robot {robot_id} -> "
+                f"cell={cell_number}, zone={target_zone}, "
+                f"measured_j1={self._normalize_angle(joints[0]):.3f}, "
+                f"ref_j1={ref_j1:.3f}, dist={distance:.3f}, "
+                f"joints={joints}, duration={duration:.3f}s"
+            )
         robot = self.sim.robots[robot_id]
 
         # Pre-check for Place
@@ -418,18 +463,27 @@ class SimActionServer(Node):
 
         while robot.status != "IDLE":
             feedback = action_type.Feedback()
-            feedback.status = f"{robot.status}:cell={cell_number}:zone={target_zone}"
+
+            if target_zone is None:
+                feedback.status = f"{robot.status}:HOME"
+            else:
+                feedback.status = f"{robot.status}:cell={cell_number}:zone={target_zone}"
+
             goal_handle.publish_feedback(feedback)
             time.sleep(0.1)
 
         post_ok = getattr(robot, "_last_action_ok", True)
         post_msg = getattr(robot, "_last_action_msg", "SUCCESS")
 
-        self.get_logger().info(
-            f"{action_name} result: Robot {robot_id} -> "
-            f"cell={cell_number}, zone={target_zone}, {post_msg}"
-        )
-
+        if target_zone is None:
+            self.get_logger().info(
+                f"{action_name} result: Robot {robot_id} -> HOME, {post_msg}"
+            )
+        else:
+            self.get_logger().info(
+                f"{action_name} result: Robot {robot_id} -> "
+                f"cell={cell_number}, zone={target_zone}, {post_msg}"
+            )
         return self._make_result(
             action_type,
             goal_handle,
