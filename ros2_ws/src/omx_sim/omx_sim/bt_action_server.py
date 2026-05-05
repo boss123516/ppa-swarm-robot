@@ -147,7 +147,9 @@ class BTActionServer(Node):
         result_future.add_done_callback(_on_result)
 
         # duration보다 조금 넉넉하게 기다림
-        timeout_sec = max(10.0, float(step["duration"]) + 8.0)
+        timeout_sec = max(200.0, float(step["duration"]) * 1.0)
+        # timeout_sec = max(15.0, float(step["duration"]) + 2.0)
+        # timeout_sec = max(2.0, float(step["duration"]) + 1.0)
 
         if not result_event.wait(timeout=timeout_sec):
             return False, f"{action}_RESULT_TIMEOUT"
@@ -249,10 +251,14 @@ class BTActionServer(Node):
 
 
 def main(args=None):
+    import os
     rclpy.init(args=args)
     node = BTActionServer()
-    executor = MultiThreadedExecutor()
+    # robot 수만큼 또는 그 이상의 thread가 필요. 7x7=36이면 넉넉히 64.
+    num_threads = int(os.getenv("BT_EXECUTOR_THREADS", "64"))
+    executor = MultiThreadedExecutor(num_threads=num_threads)
     executor.add_node(node)
+    node.get_logger().info(f"Executor threads: {num_threads}")
     try:
         executor.spin()
     except KeyboardInterrupt:

@@ -554,10 +554,12 @@ class SimActionServer(Node):
             self._cube_goals.clear()
 
             # 새 task cube spawn
+            max_task_objects = 16
+
             for marker_id, (cube_id, pos) in enumerate(cubes.items(), start=1):
-                if marker_id > 4:
+                if marker_id > max_task_objects:
                     self.get_logger().warn(
-                        f"오브젝트 부족: {cube_id} 스킵. 현재 hidden object pool은 최대 4개"
+                        f"오브젝트 부족: {cube_id} 스킵. 현재 hidden object pool은 최대 {max_task_objects}개"
                     )
                     continue
 
@@ -568,14 +570,32 @@ class SimActionServer(Node):
                     self.get_logger().warn(f"{cube_id} zone 파싱 실패: {e}")
                     continue
 
-                obj_name = self.sim.spawn_object_at_zone(from_zone)
+                try:
+                    cube_num = int(str(cube_id).replace("C", ""))
+                except Exception:
+                    cube_num = marker_id
 
-                if obj_name is None:
-                    self.get_logger().error(f"[SPAWN FAIL] {cube_id}: zone {from_zone}")
+                if cube_num < 1 or cube_num > max_task_objects:
+                    self.get_logger().warn(
+                        f"오브젝트 부족: {cube_id} 스킵. 현재 hidden object pool은 최대 {max_task_objects}개"
+                    )
                     continue
 
-                marker_name = self.sim.spawn_goal_marker_at_zone(marker_id, to_zone)
+                obj_name = f"obj_task{cube_num}"
+                marker_id_for_cube = cube_num
 
+                ok = self.sim.spawn_named_object_at_zone(obj_name, from_zone)
+
+                if not ok:
+                    self.get_logger().error(
+                        f"[SPAWN FAIL] {cube_id}: {obj_name} zone {from_zone}"
+                    )
+                    continue
+
+                marker_name = self.sim.spawn_goal_marker_at_zone(
+                    marker_id_for_cube,
+                    to_zone,
+                )
                 self._cube_goals[cube_id] = {
                     "obj": obj_name,
                     "goal": to_zone,
@@ -660,8 +680,11 @@ def main(args=None):
     rclpy.init(args=args)
     node = SimActionServer()
 
-    executor = MultiThreadedExecutor()
+    num_threads = int(os.getenv("SIM_EXECUTOR_THREADS", "64"))
+    executor = MultiThreadedExecutor(num_threads=num_threads)
     executor.add_node(node)
+
+    node.get_logger().info(f"Executor threads: {num_threads}")
 
     try:
         executor.spin()
@@ -669,7 +692,10 @@ def main(args=None):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        try:
+            rclpy.shutdown()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":

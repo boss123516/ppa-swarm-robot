@@ -399,6 +399,64 @@ class SimManager:
         print(f"  [SPAWN] {obj_name} → zone {zone_id} ({zx:.3f}, {zy:.3f})")
         return obj_name
 
+    def spawn_named_object_at_zone(self, obj_name: str, zone_id: int) -> bool:
+        """
+        특정 obj_taskN을 특정 zone에 강제로 spawn한다.
+        C1 -> obj_task1처럼 deterministic mapping을 만들기 위해 사용.
+        """
+        try:
+            zx, zy = zone_center(zone_id)
+        except Exception as exc:
+            print(f"[SPAWN FAIL] invalid zone_id={zone_id}: {exc}")
+            return False
+
+        body_id = mujoco.mj_name2id(
+            self.model,
+            mujoco.mjtObj.mjOBJ_BODY,
+            obj_name,
+        )
+        if body_id < 0:
+            print(f"[SPAWN FAIL] body not found: {obj_name}")
+            return False
+
+        joint_name = f"{obj_name}_joint"
+        joint_id = mujoco.mj_name2id(
+            self.model,
+            mujoco.mjtObj.mjOBJ_JOINT,
+            joint_name,
+        )
+        if joint_id < 0:
+            print(f"[SPAWN FAIL] joint not found: {joint_name}")
+            return False
+
+        qpos_adr = self.model.jnt_qposadr[joint_id]
+        dof_adr = self.model.jnt_dofadr[joint_id]
+
+        # freejoint qpos: x, y, z, qw, qx, qy, qz
+        self.data.qpos[qpos_adr + 0] = zx
+        self.data.qpos[qpos_adr + 1] = zy
+        self.data.qpos[qpos_adr + 2] = 0.035
+        self.data.qpos[qpos_adr + 3] = 1.0
+        self.data.qpos[qpos_adr + 4] = 0.0
+        self.data.qpos[qpos_adr + 5] = 0.0
+        self.data.qpos[qpos_adr + 6] = 0.0
+
+        # freejoint qvel: vx, vy, vz, wx, wy, wz
+        self.data.qvel[dof_adr:dof_adr + 6] = 0.0
+
+        # 같은 obj_name이 다른 zone에 등록돼 있으면 먼저 제거 (relay 안전성)
+        for zid in [z for z, o in self.zone_objects.items() if o == obj_name]:
+            self.zone_objects.pop(zid, None)
+
+        # 이번 zone에 등록 — /sim_state publish가 이걸 읽어서 cube_states를 만든다
+        self.zone_objects[zone_id] = obj_name
+
+        mujoco.mj_forward(self.model, self.data)
+
+        print(f"  [SPAWN] {obj_name} → zone {zone_id} ({zx:.3f}, {zy:.3f})")
+        return True
+
+
     def hide_object(self, obj_name: str) -> None:
         """
         obj_taskN을 다시 화면 밖으로 숨긴다.
@@ -454,10 +512,22 @@ class SimManager:
             표시된 zone geom 이름. 예: "zone_11"
         """
         color_map = {
-            1: [0.9, 0.2, 0.2, 1.0],   # red
-            2: [0.2, 0.2, 0.9, 1.0],   # blue
-            3: [0.9, 0.9, 0.2, 1.0],   # yellow
-            4: [0.9, 0.5, 0.1, 1.0],   # orange
+            1: [0.90, 0.35, 0.35, 1.0],
+            2: [0.35, 0.35, 0.90, 1.0],
+            3: [0.90, 0.90, 0.35, 1.0],
+            4: [0.90, 0.60, 0.25, 1.0],
+            5: [0.35, 0.80, 0.45, 1.0],
+            6: [0.75, 0.40, 0.90, 1.0],
+            7: [0.35, 0.85, 0.85, 1.0],
+            8: [0.90, 0.40, 0.75, 1.0],
+            9: [0.60, 0.40, 0.25, 1.0],
+            10: [0.30, 0.60, 0.90, 1.0],
+            11: [0.65, 0.90, 0.35, 1.0],
+            12: [0.90, 0.30, 0.55, 1.0],
+            13: [0.30, 0.75, 0.60, 1.0],
+            14: [0.90, 0.75, 0.35, 1.0],
+            15: [0.55, 0.55, 0.55, 1.0],
+            16: [0.95, 0.95, 0.95, 1.0],
         }
 
         geom_name = f"zone_{zone_id}"

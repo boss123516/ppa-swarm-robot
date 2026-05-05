@@ -2,29 +2,23 @@
 modules/swarm_bt_runner.py
 ==========================
 
-py_bt_ros용 synchronized multi-agent BT runner.
+[ACTIVE RUNNER] py_bt_ros용 synchronized multi-agent BT runner.
 
-목적:
-    기존 main.py 방식:
-        robot_1 BT process
-        robot_2 BT process
-        ...
-        robot_9 BT process
+이 파일은 아래 명령으로 실행할 때 사용된다.
 
-    문제:
-        각 process가 독립적으로 tick되기 때문에,
-        SelectContributableCube / AllocationCheck 진입 시점이 달라진다.
+    cd ~/swarm-robot-bt/py_bt_ros
+    python3 main_swarm.py --config scenarios/swarm_robot/configs/config_swarm_robot.yaml
 
-    이 runner:
-        하나의 process 안에서 robot_1~robot_9 Agent를 모두 만들고,
-        같은 default_bt.xml을 읽은 뒤,
-        BT node를 phase 단위로 동기식 실행한다.
+역할:
+    - py_bt_ros의 main_swarm.py에서 호출되는 실제 swarm runner이다.
+    - config_swarm_robot.yaml을 읽는다.
+    - config의 scenario.environment와 agent.behavior_tree_xml을 기준으로 default_bt.xml 경로를 만든다.
+    - Agent.create_behavior_tree(default_bt.xml)을 호출하여 XML BT를 실제 py_bt_ros BT 객체로 로드한다.
+    - bt_nodes.py에 정의된 SelectContributableCube, AllocationCheck, Reach, Pick, Place 노드를 실제로 tick한다.
 
-중요:
-    - default_bt.xml을 실제로 Agent.create_behavior_tree()로 읽는다.
-    - bt_nodes.py의 SelectContributableCube, AllocationCheck, Reach, Pick, Place 노드를 그대로 쓴다.
-    - 다만 전체 tree를 agent별로 통째로 tick하지 않고,
-      같은 index의 node를 모든 agent에 대해 먼저 tick한다.
+주의:
+    - free-swarm-robot-bt/swarm_bt_runner.py와 이름이 비슷하지만 다른 파일이다.
+    - 현재 main_swarm.py --config 실행 경로에서는 이 파일이 사용된다.
 """
 
 from __future__ import annotations
@@ -34,7 +28,6 @@ import os
 import signal
 from typing import Dict, List, Optional, Tuple
 
-from modules.agent import Agent
 from modules.base_bt_nodes import Status
 from modules.utils import config
 
@@ -42,6 +35,17 @@ from modules.utils import config
 class SwarmBTRunner:
     def __init__(self, config_dict):
         self.config = config_dict
+
+        # Sync config swarm.grid_size into environment before BT nodes are created.
+        # bt_nodes.py reads GRID_SIZE from OMX_GRID_SIZE / GRID_SIZE.
+        swarm_cfg = self.config.get("swarm", {})
+        grid_size = swarm_cfg.get("grid_size", None)
+
+        if grid_size is not None:
+            os.environ["OMX_GRID_SIZE"] = str(grid_size)
+            os.environ["GRID_SIZE"] = str(grid_size)
+            print(f"[SwarmBTRunner] set GRID_SIZE from config: {grid_size}")
+
         self.bt_tick_rate = float(self.config["bt_runner"].get("bt_tick_rate", 1.0))
         self.tick_sleep = 1.0 / max(self.bt_tick_rate, 0.1)
 
@@ -49,7 +53,7 @@ class SwarmBTRunner:
         self.paused = False
 
         self.robot_ids = self._parse_robot_ids()
-        self.agents: Dict[int, Agent] = {}
+        self.agents: Dict[int, object] = {}
 
         self.behavior_tree_xml = self._get_behavior_tree_xml_path()
 
@@ -73,18 +77,26 @@ class SwarmBTRunner:
     # ------------------------------------------------------------------
     def _parse_robot_ids(self) -> List[int]:
         """
-        config에 swarm.robots가 있으면 사용.
-        없으면 GRID_SIZE 기반으로 1~9 기본 사용.
+        Robot id list 결정 우선순위:
+            1. swarm.robots가 있으면 명시된 robot list 사용
+            2. swarm.grid_size가 있으면 grid_size 기반 자동 계산
+            3. OMX_GRID_SIZE / GRID_SIZE 환경변수 기반 자동 계산
+            4. 기본값 4
         """
         swarm_cfg = self.config.get("swarm", {})
-        robots = swarm_cfg.get("robots", None)
 
+        robots = swarm_cfg.get("robots", None)
         if robots is not None:
             return [int(r) for r in robots]
 
-        grid_size = int(os.getenv("OMX_GRID_SIZE") or os.getenv("GRID_SIZE") or "4")
-        total_robots = (grid_size - 1) ** 2
+        grid_size = int(
+            swarm_cfg.get("grid_size")
+            or os.getenv("OMX_GRID_SIZE")
+            or os.getenv("GRID_SIZE")
+            or "5"
+        )
 
+        total_robots = (grid_size - 1) ** 2
         return list(range(1, total_robots + 1))
 
     def _get_behavior_tree_xml_path(self) -> str:
@@ -96,6 +108,11 @@ class SwarmBTRunner:
         return behavior_tree_xml
 
     def _init_agents(self):
+        # Import Agent only after GRID_SIZE has been synced into environment.
+        # modules.agent imports scenario bt_nodes at import time, so importing it
+        # at module top-level would freeze bt_nodes.GRID_SIZE before config is read.
+        from modules.agent import Agent
+
         for robot_id in self.robot_ids:
             ns = f"/robot_{robot_id}"
 
@@ -213,7 +230,20 @@ class SwarmBTRunner:
             status = await node.run(agent, agent.blackboard)
             statuses[robot_id] = status
 
-            print(f"  R{robot_id}: Select -> {status.name}")
+            ctx = agent.blackboard.get("__swarm_ctx", {})
+            cube_states = ctx.get("cube_states", {}) if isinstance(ctx, dict) else {}
+
+            target_cube = agent.blackboard.get("target_cube")
+            current_zone = agent.blackboard.get("cube_current_zone")
+            closer_zone = agent.blackboard.get("closer_zone")
+            blocked_by = agent.blackboard.get("blocked_by_robot")
+
+            print(
+                f"  R{robot_id}: Select -> {status.name}, "
+                f"cubes={list(cube_states.keys())}, "
+                f"assignment={target_cube}:{current_zone}->{closer_zone}, "
+                f"blocked_by={blocked_by}"
+            )
 
         return statuses
     def _get_candidate_from_blackboard(self, robot_id: int):

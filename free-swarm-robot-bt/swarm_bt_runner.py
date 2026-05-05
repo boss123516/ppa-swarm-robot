@@ -2,6 +2,45 @@
 swarm_bt_runner.py
 ==================
 
+[ALTERNATIVE RUNNER] free-swarm-robot-bt용 standalone centralized swarm runner.
+
+이 파일은 아래 명령으로 직접 실행할 때만 사용된다.
+
+    cd ~/swarm-robot-bt/free-swarm-robot-bt
+    python3 swarm_bt_runner.py
+
+역할:
+    - py_bt_ros/main_swarm.py와는 별개로 동작하는 독립 runner이다.
+    - config_swarm_robot.yaml을 읽지 않는다.
+    - py_bt_ros의 Agent.create_behavior_tree()를 사용하지 않는다.
+    - 기본적으로 아래 XML을 읽는다.
+
+        ~/swarm-robot-bt/py_bt_ros/scenarios/swarm_robot/default_bt.xml
+
+    - 단, XML BT를 실제 py_bt_ros BT 객체로 tick하는 것은 아니다.
+    - XML에서 SelectContributableCube, AllocationCheck, Reach, Pick, Place
+      같은 node sequence를 추출하여 source of truth처럼 참고한다.
+    - 실제 Select / Allocation / Execution은 Python 내부 로직으로 수행하고,
+      실행 단계에서 /bt/pick, /bt/place ROS action을 호출한다.
+
+현재 프로젝트에서의 의미:
+    - py_bt_ros의 process tick 지연 문제를 피하기 위한 별도 실험용 runner이다.
+    - XML-guided centralized runner에 가깝다.
+    - "실제 py_bt_ros BT node를 tick한다"기보다는
+      "XML 순서를 참고해서 중앙집중식으로 실행한다"라고 보는 것이 정확하다.
+
+주의:
+    - py_bt_ros/modules/swarm_bt_runner.py와 이름이 비슷하지만 다른 파일이다.
+    - main_swarm.py --config ... 명령으로 실행할 때는 이 파일이 사용되지 않는다.
+    - 현재 5x5 테스트의 주 실행 경로가 py_bt_ros/main_swarm.py라면
+      이 파일은 당장 수정 대상이 아니다.
+"""
+
+
+"""
+swarm_bt_runner.py
+==================
+
 Centralized synchronized runner for swarm_robot default_bt.xml.
 
 핵심:
@@ -70,7 +109,7 @@ DEFAULT_BT_XML_PATH = os.path.expanduser(
 # Grid configuration
 # ---------------------------------------------------------------------
 def _read_grid_size() -> int:
-    raw = os.getenv("OMX_GRID_SIZE") or os.getenv("GRID_SIZE") or "4"
+    raw = os.getenv("OMX_GRID_SIZE") or os.getenv("GRID_SIZE") or "5"
 
     try:
         grid_size = int(raw)

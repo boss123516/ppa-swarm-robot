@@ -66,3 +66,16 @@ log/
 # Generated BT outputs
 Instance-Specific-Local-BTs/
 */Instance-Specific-Local-BTs/
+
+# PPA experiment workspace - excluded from free-form baseline repo
+ppa-swarm-robot-bt/
+Plan1_ppa.md
+Plan1_ppa_ko.md
+
+# Scene backup files
+*_backup.xml
+
+# PPA experiment workspace - excluded from free-form baseline repo
+ppa-swarm-robot-bt/
+Plan1_ppa.md
+Plan1_ppa_ko.md

@@ -3,7 +3,7 @@
 
   <option cone="elliptic" impratio="10"/>
 
-  <statistic center="0.4 0.4 0.15" extent="0.8"/>
+  <statistic center="1.400 1.400 0.15" extent="1.400"/>
 
   <visual>
     <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
@@ -61,111 +61,330 @@
 
   <worldbody>
     <!-- Lights -->
-    <light pos="0.4 0.4 2.0" dir="0 0 -1" directional="true" castshadow="false" diffuse="0.5 0.5 0.5"/>
-    <light pos="0.4 0.4 1.0" dir="0 0 -1" diffuse="0.3 0.3 0.3" specular="0.1 0.1 0.1"/>
+    <light pos="1.400 1.400 2.0" dir="0 0 -1" directional="true" castshadow="false" diffuse="0.5 0.5 0.5"/>
+    <light pos="1.400 1.400 1.0" dir="0 0 -1" diffuse="0.3 0.3 0.3" specular="0.1 0.1 0.1"/>
 
     <!-- Ground plane -->
-    <geom name="floor" size="2 2 0.05" type="plane" rgba="0.4 0.45 0.5 1"/>
+    <geom name="floor" size="2.000 2.000 0.05" type="plane" rgba="0.4 0.45 0.5 1"/>
 
     <!-- Grid lines -->
-    <geom type="box" size="0.800 0.002 0.002" pos="0.800 0.000 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.800 0.002 0.002" pos="0.800 0.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.800 0.002 0.002" pos="0.800 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.800 0.002 0.002" pos="0.800 1.200 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.800 0.002 0.002" pos="0.800 1.600 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.002 0.800 0.002" pos="0.000 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.002 0.800 0.002" pos="0.400 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.002 0.800 0.002" pos="0.800 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.002 0.800 0.002" pos="1.200 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
-    <geom type="box" size="0.002 0.800 0.002" pos="1.600 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 0.000 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 0.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 0.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 1.200 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 1.600 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 2.000 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 2.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="1.400 0.002 0.002" pos="1.400 2.800 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="0.000 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="0.400 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="0.800 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="1.200 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="1.600 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="2.000 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="2.400 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+    <geom type="box" size="0.002 1.400 0.002" pos="2.800 1.400 0.002" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
 
     <!-- Zone labels -->
 
     <!-- Zone 1 -->
     <geom name="zone_1" type="box" size="0.1980 0.1980 0.001"
-          pos="0.200 1.400 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="0.200 2.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_1_label" type="sphere" size="0.001"
-          pos="0.200 1.400 0.002" rgba="0 0 0 0"/>
+          pos="0.200 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 2 -->
     <geom name="zone_2" type="box" size="0.1980 0.1980 0.001"
-          pos="0.600 1.400 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="0.600 2.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_2_label" type="sphere" size="0.001"
-          pos="0.600 1.400 0.002" rgba="0 0 0 0"/>
+          pos="0.600 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 3 -->
     <geom name="zone_3" type="box" size="0.1980 0.1980 0.001"
-          pos="1.000 1.400 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="1.000 2.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_3_label" type="sphere" size="0.001"
-          pos="1.000 1.400 0.002" rgba="0 0 0 0"/>
+          pos="1.000 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 4 -->
     <geom name="zone_4" type="box" size="0.1980 0.1980 0.001"
-          pos="1.400 1.400 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="1.400 2.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_4_label" type="sphere" size="0.001"
-          pos="1.400 1.400 0.002" rgba="0 0 0 0"/>
+          pos="1.400 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 5 -->
     <geom name="zone_5" type="box" size="0.1980 0.1980 0.001"
-          pos="0.200 1.000 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="1.800 2.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_5_label" type="sphere" size="0.001"
-          pos="0.200 1.000 0.002" rgba="0 0 0 0"/>
+          pos="1.800 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 6 -->
     <geom name="zone_6" type="box" size="0.1980 0.1980 0.001"
-          pos="0.600 1.000 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="2.200 2.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_6_label" type="sphere" size="0.001"
-          pos="0.600 1.000 0.002" rgba="0 0 0 0"/>
+          pos="2.200 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 7 -->
     <geom name="zone_7" type="box" size="0.1980 0.1980 0.001"
-          pos="1.000 1.000 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="2.600 2.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_7_label" type="sphere" size="0.001"
-          pos="1.000 1.000 0.002" rgba="0 0 0 0"/>
+          pos="2.600 2.600 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 8 -->
     <geom name="zone_8" type="box" size="0.1980 0.1980 0.001"
-          pos="1.400 1.000 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="0.200 2.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_8_label" type="sphere" size="0.001"
-          pos="1.400 1.000 0.002" rgba="0 0 0 0"/>
+          pos="0.200 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 9 -->
     <geom name="zone_9" type="box" size="0.1980 0.1980 0.001"
-          pos="0.200 0.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="0.600 2.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_9_label" type="sphere" size="0.001"
-          pos="0.200 0.600 0.002" rgba="0 0 0 0"/>
+          pos="0.600 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 10 -->
     <geom name="zone_10" type="box" size="0.1980 0.1980 0.001"
-          pos="0.600 0.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="1.000 2.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_10_label" type="sphere" size="0.001"
-          pos="0.600 0.600 0.002" rgba="0 0 0 0"/>
+          pos="1.000 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 11 -->
     <geom name="zone_11" type="box" size="0.1980 0.1980 0.001"
-          pos="1.000 0.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="1.400 2.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_11_label" type="sphere" size="0.001"
-          pos="1.000 0.600 0.002" rgba="0 0 0 0"/>
+          pos="1.400 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 12 -->
     <geom name="zone_12" type="box" size="0.1980 0.1980 0.001"
-          pos="1.400 0.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="1.800 2.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_12_label" type="sphere" size="0.001"
-          pos="1.400 0.600 0.002" rgba="0 0 0 0"/>
+          pos="1.800 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 13 -->
     <geom name="zone_13" type="box" size="0.1980 0.1980 0.001"
-          pos="0.200 0.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="2.200 2.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_13_label" type="sphere" size="0.001"
-          pos="0.200 0.200 0.002" rgba="0 0 0 0"/>
+          pos="2.200 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 14 -->
     <geom name="zone_14" type="box" size="0.1980 0.1980 0.001"
-          pos="0.600 0.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="2.600 2.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_14_label" type="sphere" size="0.001"
-          pos="0.600 0.200 0.002" rgba="0 0 0 0"/>
+          pos="2.600 2.200 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 15 -->
     <geom name="zone_15" type="box" size="0.1980 0.1980 0.001"
-          pos="1.000 0.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+          pos="0.200 1.800 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
     <site name="zone_15_label" type="sphere" size="0.001"
-          pos="1.000 0.200 0.002" rgba="0 0 0 0"/>
+          pos="0.200 1.800 0.002" rgba="0 0 0 0"/>
+
     <!-- Zone 16 -->
     <geom name="zone_16" type="box" size="0.1980 0.1980 0.001"
-          pos="1.400 0.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+          pos="0.600 1.800 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
     <site name="zone_16_label" type="sphere" size="0.001"
+          pos="0.600 1.800 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 17 -->
+    <geom name="zone_17" type="box" size="0.1980 0.1980 0.001"
+          pos="1.000 1.800 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_17_label" type="sphere" size="0.001"
+          pos="1.000 1.800 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 18 -->
+    <geom name="zone_18" type="box" size="0.1980 0.1980 0.001"
+          pos="1.400 1.800 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_18_label" type="sphere" size="0.001"
+          pos="1.400 1.800 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 19 -->
+    <geom name="zone_19" type="box" size="0.1980 0.1980 0.001"
+          pos="1.800 1.800 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_19_label" type="sphere" size="0.001"
+          pos="1.800 1.800 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 20 -->
+    <geom name="zone_20" type="box" size="0.1980 0.1980 0.001"
+          pos="2.200 1.800 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_20_label" type="sphere" size="0.001"
+          pos="2.200 1.800 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 21 -->
+    <geom name="zone_21" type="box" size="0.1980 0.1980 0.001"
+          pos="2.600 1.800 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_21_label" type="sphere" size="0.001"
+          pos="2.600 1.800 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 22 -->
+    <geom name="zone_22" type="box" size="0.1980 0.1980 0.001"
+          pos="0.200 1.400 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_22_label" type="sphere" size="0.001"
+          pos="0.200 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 23 -->
+    <geom name="zone_23" type="box" size="0.1980 0.1980 0.001"
+          pos="0.600 1.400 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_23_label" type="sphere" size="0.001"
+          pos="0.600 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 24 -->
+    <geom name="zone_24" type="box" size="0.1980 0.1980 0.001"
+          pos="1.000 1.400 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_24_label" type="sphere" size="0.001"
+          pos="1.000 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 25 -->
+    <geom name="zone_25" type="box" size="0.1980 0.1980 0.001"
+          pos="1.400 1.400 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_25_label" type="sphere" size="0.001"
+          pos="1.400 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 26 -->
+    <geom name="zone_26" type="box" size="0.1980 0.1980 0.001"
+          pos="1.800 1.400 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_26_label" type="sphere" size="0.001"
+          pos="1.800 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 27 -->
+    <geom name="zone_27" type="box" size="0.1980 0.1980 0.001"
+          pos="2.200 1.400 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_27_label" type="sphere" size="0.001"
+          pos="2.200 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 28 -->
+    <geom name="zone_28" type="box" size="0.1980 0.1980 0.001"
+          pos="2.600 1.400 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_28_label" type="sphere" size="0.001"
+          pos="2.600 1.400 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 29 -->
+    <geom name="zone_29" type="box" size="0.1980 0.1980 0.001"
+          pos="0.200 1.000 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_29_label" type="sphere" size="0.001"
+          pos="0.200 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 30 -->
+    <geom name="zone_30" type="box" size="0.1980 0.1980 0.001"
+          pos="0.600 1.000 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_30_label" type="sphere" size="0.001"
+          pos="0.600 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 31 -->
+    <geom name="zone_31" type="box" size="0.1980 0.1980 0.001"
+          pos="1.000 1.000 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_31_label" type="sphere" size="0.001"
+          pos="1.000 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 32 -->
+    <geom name="zone_32" type="box" size="0.1980 0.1980 0.001"
+          pos="1.400 1.000 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_32_label" type="sphere" size="0.001"
+          pos="1.400 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 33 -->
+    <geom name="zone_33" type="box" size="0.1980 0.1980 0.001"
+          pos="1.800 1.000 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_33_label" type="sphere" size="0.001"
+          pos="1.800 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 34 -->
+    <geom name="zone_34" type="box" size="0.1980 0.1980 0.001"
+          pos="2.200 1.000 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_34_label" type="sphere" size="0.001"
+          pos="2.200 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 35 -->
+    <geom name="zone_35" type="box" size="0.1980 0.1980 0.001"
+          pos="2.600 1.000 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_35_label" type="sphere" size="0.001"
+          pos="2.600 1.000 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 36 -->
+    <geom name="zone_36" type="box" size="0.1980 0.1980 0.001"
+          pos="0.200 0.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_36_label" type="sphere" size="0.001"
+          pos="0.200 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 37 -->
+    <geom name="zone_37" type="box" size="0.1980 0.1980 0.001"
+          pos="0.600 0.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_37_label" type="sphere" size="0.001"
+          pos="0.600 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 38 -->
+    <geom name="zone_38" type="box" size="0.1980 0.1980 0.001"
+          pos="1.000 0.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_38_label" type="sphere" size="0.001"
+          pos="1.000 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 39 -->
+    <geom name="zone_39" type="box" size="0.1980 0.1980 0.001"
+          pos="1.400 0.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_39_label" type="sphere" size="0.001"
+          pos="1.400 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 40 -->
+    <geom name="zone_40" type="box" size="0.1980 0.1980 0.001"
+          pos="1.800 0.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_40_label" type="sphere" size="0.001"
+          pos="1.800 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 41 -->
+    <geom name="zone_41" type="box" size="0.1980 0.1980 0.001"
+          pos="2.200 0.600 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_41_label" type="sphere" size="0.001"
+          pos="2.200 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 42 -->
+    <geom name="zone_42" type="box" size="0.1980 0.1980 0.001"
+          pos="2.600 0.600 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_42_label" type="sphere" size="0.001"
+          pos="2.600 0.600 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 43 -->
+    <geom name="zone_43" type="box" size="0.1980 0.1980 0.001"
+          pos="0.200 0.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_43_label" type="sphere" size="0.001"
+          pos="0.200 0.200 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 44 -->
+    <geom name="zone_44" type="box" size="0.1980 0.1980 0.001"
+          pos="0.600 0.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_44_label" type="sphere" size="0.001"
+          pos="0.600 0.200 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 45 -->
+    <geom name="zone_45" type="box" size="0.1980 0.1980 0.001"
+          pos="1.000 0.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_45_label" type="sphere" size="0.001"
+          pos="1.000 0.200 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 46 -->
+    <geom name="zone_46" type="box" size="0.1980 0.1980 0.001"
+          pos="1.400 0.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_46_label" type="sphere" size="0.001"
           pos="1.400 0.200 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 47 -->
+    <geom name="zone_47" type="box" size="0.1980 0.1980 0.001"
+          pos="1.800 0.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_47_label" type="sphere" size="0.001"
+          pos="1.800 0.200 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 48 -->
+    <geom name="zone_48" type="box" size="0.1980 0.1980 0.001"
+          pos="2.200 0.200 0.001" rgba="0.55 0.65 0.78 1" contype="0" conaffinity="0"/>
+    <site name="zone_48_label" type="sphere" size="0.001"
+          pos="2.200 0.200 0.002" rgba="0 0 0 0"/>
+
+    <!-- Zone 49 -->
+    <geom name="zone_49" type="box" size="0.1980 0.1980 0.001"
+          pos="2.600 0.200 0.001" rgba="0.75 0.82 0.90 1" contype="0" conaffinity="0"/>
+    <site name="zone_49_label" type="sphere" size="0.001"
+          pos="2.600 0.200 0.002" rgba="0 0 0 0"/>
 
     <!-- Robots -->
 
-    <!-- OMX Robot 1 at (0.40, 1.20) -->
-    <body name="r1_link0" pos="0.400 1.200 0" childclass="omx">
+    <!-- OMX Robot 1 at (0.40, 2.40) -->
+    <body name="r1_link0" pos="0.400 2.400 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -212,8 +431,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 2 at (0.80, 1.20) -->
-    <body name="r2_link0" pos="0.800 1.200 0" childclass="omx">
+
+    <!-- OMX Robot 2 at (0.80, 2.40) -->
+    <body name="r2_link0" pos="0.800 2.400 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -260,8 +480,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 3 at (1.20, 1.20) -->
-    <body name="r3_link0" pos="1.200 1.200 0" childclass="omx">
+
+    <!-- OMX Robot 3 at (1.20, 2.40) -->
+    <body name="r3_link0" pos="1.200 2.400 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -308,8 +529,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 4 at (0.40, 0.80) -->
-    <body name="r4_link0" pos="0.400 0.800 0" childclass="omx">
+
+    <!-- OMX Robot 4 at (1.60, 2.40) -->
+    <body name="r4_link0" pos="1.600 2.400 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -356,8 +578,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 5 at (0.80, 0.80) -->
-    <body name="r5_link0" pos="0.800 0.800 0" childclass="omx">
+
+    <!-- OMX Robot 5 at (2.00, 2.40) -->
+    <body name="r5_link0" pos="2.000 2.400 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -404,8 +627,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 6 at (1.20, 0.80) -->
-    <body name="r6_link0" pos="1.200 0.800 0" childclass="omx">
+
+    <!-- OMX Robot 6 at (2.40, 2.40) -->
+    <body name="r6_link0" pos="2.400 2.400 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -452,8 +676,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 7 at (0.40, 0.40) -->
-    <body name="r7_link0" pos="0.400 0.400 0" childclass="omx">
+
+    <!-- OMX Robot 7 at (0.40, 2.00) -->
+    <body name="r7_link0" pos="0.400 2.000 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -500,8 +725,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 8 at (0.80, 0.40) -->
-    <body name="r8_link0" pos="0.800 0.400 0" childclass="omx">
+
+    <!-- OMX Robot 8 at (0.80, 2.00) -->
+    <body name="r8_link0" pos="0.800 2.000 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -548,8 +774,9 @@
         </body>
       </body>
     </body>
-    <!-- OMX Robot 9 at (1.20, 0.40) -->
-    <body name="r9_link0" pos="1.200 0.400 0" childclass="omx">
+
+    <!-- OMX Robot 9 at (1.20, 2.00) -->
+    <body name="r9_link0" pos="1.200 2.000 0" childclass="omx">
       <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
       <geom mesh="follower_01_base" class="visual"/>
       <geom mesh="follower_01_base" class="collision"/>
@@ -597,56 +824,1523 @@
       </body>
     </body>
 
+    <!-- OMX Robot 10 at (1.60, 2.00) -->
+    <body name="r10_link0" pos="1.600 2.000 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r10_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r10_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r10_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r10_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r10_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r10_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r10_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r10_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r10_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r10_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r10_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r10_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r10_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r10_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 11 at (2.00, 2.00) -->
+    <body name="r11_link0" pos="2.000 2.000 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r11_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r11_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r11_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r11_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r11_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r11_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r11_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r11_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r11_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r11_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r11_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r11_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r11_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r11_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 12 at (2.40, 2.00) -->
+    <body name="r12_link0" pos="2.400 2.000 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r12_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r12_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r12_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r12_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r12_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r12_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r12_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r12_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r12_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r12_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r12_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r12_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r12_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r12_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 13 at (0.40, 1.60) -->
+    <body name="r13_link0" pos="0.400 1.600 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r13_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r13_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r13_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r13_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r13_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r13_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r13_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r13_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r13_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r13_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r13_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r13_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r13_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r13_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 14 at (0.80, 1.60) -->
+    <body name="r14_link0" pos="0.800 1.600 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r14_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r14_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r14_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r14_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r14_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r14_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r14_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r14_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r14_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r14_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r14_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r14_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r14_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r14_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 15 at (1.20, 1.60) -->
+    <body name="r15_link0" pos="1.200 1.600 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r15_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r15_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r15_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r15_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r15_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r15_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r15_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r15_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r15_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r15_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r15_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r15_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r15_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r15_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 16 at (1.60, 1.60) -->
+    <body name="r16_link0" pos="1.600 1.600 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r16_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r16_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r16_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r16_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r16_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r16_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r16_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r16_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r16_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r16_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r16_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r16_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r16_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r16_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 17 at (2.00, 1.60) -->
+    <body name="r17_link0" pos="2.000 1.600 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r17_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r17_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r17_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r17_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r17_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r17_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r17_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r17_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r17_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r17_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r17_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r17_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r17_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r17_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 18 at (2.40, 1.60) -->
+    <body name="r18_link0" pos="2.400 1.600 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r18_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r18_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r18_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r18_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r18_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r18_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r18_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r18_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r18_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r18_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r18_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r18_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r18_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r18_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 19 at (0.40, 1.20) -->
+    <body name="r19_link0" pos="0.400 1.200 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r19_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r19_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r19_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r19_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r19_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r19_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r19_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r19_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r19_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r19_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r19_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r19_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r19_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r19_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 20 at (0.80, 1.20) -->
+    <body name="r20_link0" pos="0.800 1.200 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r20_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r20_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r20_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r20_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r20_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r20_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r20_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r20_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r20_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r20_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r20_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r20_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r20_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r20_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 21 at (1.20, 1.20) -->
+    <body name="r21_link0" pos="1.200 1.200 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r21_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r21_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r21_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r21_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r21_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r21_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r21_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r21_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r21_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r21_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r21_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r21_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r21_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r21_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 22 at (1.60, 1.20) -->
+    <body name="r22_link0" pos="1.600 1.200 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r22_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r22_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r22_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r22_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r22_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r22_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r22_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r22_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r22_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r22_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r22_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r22_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r22_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r22_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 23 at (2.00, 1.20) -->
+    <body name="r23_link0" pos="2.000 1.200 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r23_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r23_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r23_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r23_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r23_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r23_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r23_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r23_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r23_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r23_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r23_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r23_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r23_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r23_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 24 at (2.40, 1.20) -->
+    <body name="r24_link0" pos="2.400 1.200 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r24_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r24_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r24_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r24_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r24_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r24_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r24_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r24_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r24_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r24_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r24_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r24_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r24_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r24_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 25 at (0.40, 0.80) -->
+    <body name="r25_link0" pos="0.400 0.800 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r25_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r25_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r25_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r25_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r25_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r25_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r25_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r25_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r25_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r25_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r25_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r25_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r25_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r25_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 26 at (0.80, 0.80) -->
+    <body name="r26_link0" pos="0.800 0.800 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r26_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r26_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r26_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r26_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r26_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r26_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r26_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r26_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r26_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r26_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r26_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r26_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r26_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r26_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 27 at (1.20, 0.80) -->
+    <body name="r27_link0" pos="1.200 0.800 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r27_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r27_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r27_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r27_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r27_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r27_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r27_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r27_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r27_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r27_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r27_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r27_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r27_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r27_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 28 at (1.60, 0.80) -->
+    <body name="r28_link0" pos="1.600 0.800 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r28_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r28_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r28_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r28_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r28_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r28_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r28_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r28_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r28_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r28_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r28_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r28_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r28_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r28_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 29 at (2.00, 0.80) -->
+    <body name="r29_link0" pos="2.000 0.800 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r29_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r29_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r29_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r29_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r29_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r29_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r29_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r29_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r29_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r29_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r29_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r29_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r29_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r29_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 30 at (2.40, 0.80) -->
+    <body name="r30_link0" pos="2.400 0.800 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r30_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r30_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r30_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r30_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r30_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r30_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r30_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r30_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r30_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r30_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r30_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r30_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r30_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r30_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 31 at (0.40, 0.40) -->
+    <body name="r31_link0" pos="0.400 0.400 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r31_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r31_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r31_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r31_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r31_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r31_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r31_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r31_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r31_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r31_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r31_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r31_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r31_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r31_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 32 at (0.80, 0.40) -->
+    <body name="r32_link0" pos="0.800 0.400 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r32_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r32_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r32_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r32_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r32_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r32_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r32_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r32_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r32_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r32_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r32_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r32_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r32_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r32_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 33 at (1.20, 0.40) -->
+    <body name="r33_link0" pos="1.200 0.400 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r33_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r33_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r33_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r33_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r33_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r33_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r33_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r33_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r33_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r33_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r33_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r33_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r33_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r33_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 34 at (1.60, 0.40) -->
+    <body name="r34_link0" pos="1.600 0.400 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r34_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r34_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r34_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r34_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r34_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r34_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r34_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r34_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r34_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r34_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r34_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r34_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r34_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r34_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 35 at (2.00, 0.40) -->
+    <body name="r35_link0" pos="2.000 0.400 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r35_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r35_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r35_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r35_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r35_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r35_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r35_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r35_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r35_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r35_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r35_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r35_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r35_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r35_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- OMX Robot 36 at (2.40, 0.40) -->
+    <body name="r36_link0" pos="2.400 0.400 0" childclass="omx">
+      <inertial pos="-1.441250800e-02 -3.149887900e-03 1.927659900e-02" quat="1.0 0.0 0.0 0.0" mass="2.238905100e-01" diaginertia="0.00035680461 0.00021941932 0.00045575899"/>
+      <geom mesh="follower_01_base" class="visual"/>
+      <geom mesh="follower_01_base" class="collision"/>
+      <body name="r36_link1" pos="-0.01125 0 0.034">
+        <inertial pos="-6.223620500e-06 6.049232000e-04 4.741880300e-02" quat="1.0 0.0 0.0 0.0" mass="6.598704100e-02" diaginertia="2.1731667e-05 2.1351513e-05 1.1657955e-05"/>
+        <joint name="r36_Joint1" class="Joint1"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="visual"/>
+        <geom mesh="follower_02_base_tilt_Revised" class="collision"/>
+        <body name="r36_link2" pos="0 0 0.0635">
+          <inertial pos="1.808991600e-02 2.977875800e-04 9.900545200e-02" quat="1.0 0.0 0.0 0.0" mass="8.722147100e-02" diaginertia="0.00010307915 0.00012086327 4.1993677e-05"/>
+          <joint name="r36_Joint2" class="Joint2"/>
+          <geom mesh="follower_03_middle_verticle" class="visual"/>
+          <geom mesh="follower_03_middle_verticle" class="collision"/>
+          <body name="r36_link3" pos="0.0415 0 0.11315">
+            <inertial pos="8.739860200e-02 4.131006500e-04 -3.582921000e-03" quat="1.0 0.0 0.0 0.0" mass="8.375912900e-02" diaginertia="1.5203101e-05 0.00022606158 0.00023066887"/>
+            <joint name="r36_Joint3" class="Joint3"/>
+            <geom mesh="follower_04_middle_horizontal" class="visual"/>
+            <geom mesh="follower_04_middle_horizontal" class="collision"/>
+            <body name="r36_link4" pos="0.162 0 0">
+              <inertial pos="2.323498000e-02 6.773537800e-05 5.976131200e-03" quat="1.0 0.0 0.0 0.0" mass="2.997506300e-02" diaginertia="5.099513e-06 7.0990471e-06 6.3119495e-06"/>
+              <joint name="r36_Joint4" class="Joint4"/>
+              <geom mesh="follower_05_tip" class="visual"/>
+              <geom mesh="follower_05_tip" class="collision"/>
+              <body name="r36_link5" pos="0.0287 0 0">
+                <inertial pos="2.807240700e-02 2.413594100e-05 1.352891400e-02" quat="1.0 0.0 0.0 0.0" mass="4.381088700e-02" diaginertia="2.3694459e-05 2.3236924e-05 7.1806291e-06"/>
+                <joint name="r36_Joint5" class="Joint5"/>
+                <geom mesh="follower_06_pan_Revised" class="visual"/>
+                <geom mesh="follower_06_pan_Revised" class="collision"/>
+                <body name="r36_link6" pos="0.0295 0.0075 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r36_Gripper" class="Gripper"/>
+                  <geom mesh="follower_07_gripper_motorized" class="visual"/>
+                  <geom mesh="follower_07_gripper_motorized" class="collision"/>
+                </body>
+                <body name="r36_link7" pos="0.0295 -0.0108 0">
+                  <inertial pos="1.616456500e-02 1.273103200e-03 2.729159800e-04" quat="1.0 0.0 0.0 0.0" mass="1.209067700e-02" diaginertia="2.7083287e-06 6.8733728e-06 4.6941881e-06"/>
+                  <joint name="r36_Gripper_mimic" class="Gripper_mimic"/>
+                  <geom mesh="follower_08_gripper_gear" class="visual"/>
+                  <geom mesh="follower_08_gripper_gear" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
     <!-- Objects -->
 
     <!-- Hidden object pool: spawned dynamically via /task_spec -->
     <body name="obj_task1" pos="0.0 0.0 -5.0">
       <freejoint name="obj_task1_joint"/>
       <geom name="obj_task1_geom" type="box" size="0.025 0.025 0.025"
-            rgba="0.9 0.2 0.2 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+            rgba="0.90 0.20 0.20 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
     </body>
 
     <body name="obj_task2" pos="0.0 0.0 -5.0">
       <freejoint name="obj_task2_joint"/>
       <geom name="obj_task2_geom" type="box" size="0.025 0.025 0.025"
-            rgba="0.2 0.2 0.9 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+            rgba="0.20 0.20 0.90 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
     </body>
 
     <body name="obj_task3" pos="0.0 0.0 -5.0">
       <freejoint name="obj_task3_joint"/>
       <geom name="obj_task3_geom" type="box" size="0.025 0.025 0.025"
-            rgba="0.9 0.9 0.2 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+            rgba="0.90 0.90 0.20 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
     </body>
 
     <body name="obj_task4" pos="0.0 0.0 -5.0">
       <freejoint name="obj_task4_joint"/>
       <geom name="obj_task4_geom" type="box" size="0.025 0.025 0.025"
-            rgba="0.9 0.5 0.1 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+            rgba="0.90 0.50 0.10 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task5" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task5_joint"/>
+      <geom name="obj_task5_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.20 0.80 0.30 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task6" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task6_joint"/>
+      <geom name="obj_task6_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.70 0.20 0.90 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task7" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task7_joint"/>
+      <geom name="obj_task7_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.20 0.90 0.90 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task8" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task8_joint"/>
+      <geom name="obj_task8_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.90 0.20 0.70 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task9" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task9_joint"/>
+      <geom name="obj_task9_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.55 0.25 0.10 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task10" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task10_joint"/>
+      <geom name="obj_task10_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.10 0.55 0.90 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task11" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task11_joint"/>
+      <geom name="obj_task11_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.60 0.90 0.10 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task12" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task12_joint"/>
+      <geom name="obj_task12_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.90 0.10 0.45 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task13" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task13_joint"/>
+      <geom name="obj_task13_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.10 0.75 0.55 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task14" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task14_joint"/>
+      <geom name="obj_task14_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.95 0.70 0.20 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task15" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task15_joint"/>
+      <geom name="obj_task15_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.45 0.45 0.45 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
+    </body>
+
+    <body name="obj_task16" pos="0.0 0.0 -5.0">
+      <freejoint name="obj_task16_joint"/>
+      <geom name="obj_task16_geom" type="box" size="0.025 0.025 0.025"
+            rgba="0.98 0.98 0.98 1" mass="0.01" friction="2 0.01 0.001" condim="6"/>
     </body>
 
     <!-- Goal markers: hidden initially, shown dynamically at goal zones -->
     <body name="goal_marker1" pos="0.0 0.0 -5.0">
       <freejoint name="goal_marker1_joint"/>
-      <geom name="goal_marker1_geom" type="box" size="0.19 0.19 0.002"
-            rgba="0.9 0.2 0.2 0.4" mass="0.0001" contype="0" conaffinity="0"/>
+      <geom name="goal_marker1_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.90 0.20 0.20 0.10" mass="0.0001" contype="0" conaffinity="0"/>
     </body>
 
     <body name="goal_marker2" pos="0.0 0.0 -5.0">
       <freejoint name="goal_marker2_joint"/>
-      <geom name="goal_marker2_geom" type="box" size="0.19 0.19 0.002"
-            rgba="0.2 0.2 0.9 0.4" mass="0.0001" contype="0" conaffinity="0"/>
+      <geom name="goal_marker2_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.20 0.20 0.90 0.10" mass="0.0001" contype="0" conaffinity="0"/>
     </body>
 
     <body name="goal_marker3" pos="0.0 0.0 -5.0">
       <freejoint name="goal_marker3_joint"/>
-      <geom name="goal_marker3_geom" type="box" size="0.19 0.19 0.002"
-            rgba="0.9 0.9 0.2 0.4" mass="0.0001" contype="0" conaffinity="0"/>
+      <geom name="goal_marker3_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.90 0.90 0.20 0.10" mass="0.0001" contype="0" conaffinity="0"/>
     </body>
 
     <body name="goal_marker4" pos="0.0 0.0 -5.0">
       <freejoint name="goal_marker4_joint"/>
-      <geom name="goal_marker4_geom" type="box" size="0.19 0.19 0.002"
-            rgba="0.9 0.5 0.1 0.4" mass="0.0001" contype="0" conaffinity="0"/>
+      <geom name="goal_marker4_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.90 0.50 0.10 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker5" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker5_joint"/>
+      <geom name="goal_marker5_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.20 0.80 0.30 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker6" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker6_joint"/>
+      <geom name="goal_marker6_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.70 0.20 0.90 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker7" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker7_joint"/>
+      <geom name="goal_marker7_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.20 0.90 0.90 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker8" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker8_joint"/>
+      <geom name="goal_marker8_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.90 0.20 0.70 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker9" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker9_joint"/>
+      <geom name="goal_marker9_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.55 0.25 0.10 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker10" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker10_joint"/>
+      <geom name="goal_marker10_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.10 0.55 0.90 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker11" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker11_joint"/>
+      <geom name="goal_marker11_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.60 0.90 0.10 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker12" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker12_joint"/>
+      <geom name="goal_marker12_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.90 0.10 0.45 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker13" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker13_joint"/>
+      <geom name="goal_marker13_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.10 0.75 0.55 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker14" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker14_joint"/>
+      <geom name="goal_marker14_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.95 0.70 0.20 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker15" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker15_joint"/>
+      <geom name="goal_marker15_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.45 0.45 0.45 0.10" mass="0.0001" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="goal_marker16" pos="0.0 0.0 -5.0">
+      <freejoint name="goal_marker16_joint"/>
+      <geom name="goal_marker16_geom" type="box" size="0.07 0.07 0.003"
+            rgba="0.98 0.98 0.98 0.10" mass="0.0001" contype="0" conaffinity="0"/>
     </body>
 
   </worldbody>
@@ -707,6 +2401,168 @@
     <position class="Joint4" name="r9_Joint4" joint="r9_Joint4" inheritrange="1"/>
     <position class="Joint5" name="r9_Joint5" joint="r9_Joint5" inheritrange="1"/>
     <position class="Gripper" name="r9_Gripper" joint="r9_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r10_Joint1" joint="r10_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r10_Joint2" joint="r10_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r10_Joint3" joint="r10_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r10_Joint4" joint="r10_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r10_Joint5" joint="r10_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r10_Gripper" joint="r10_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r11_Joint1" joint="r11_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r11_Joint2" joint="r11_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r11_Joint3" joint="r11_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r11_Joint4" joint="r11_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r11_Joint5" joint="r11_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r11_Gripper" joint="r11_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r12_Joint1" joint="r12_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r12_Joint2" joint="r12_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r12_Joint3" joint="r12_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r12_Joint4" joint="r12_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r12_Joint5" joint="r12_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r12_Gripper" joint="r12_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r13_Joint1" joint="r13_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r13_Joint2" joint="r13_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r13_Joint3" joint="r13_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r13_Joint4" joint="r13_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r13_Joint5" joint="r13_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r13_Gripper" joint="r13_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r14_Joint1" joint="r14_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r14_Joint2" joint="r14_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r14_Joint3" joint="r14_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r14_Joint4" joint="r14_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r14_Joint5" joint="r14_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r14_Gripper" joint="r14_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r15_Joint1" joint="r15_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r15_Joint2" joint="r15_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r15_Joint3" joint="r15_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r15_Joint4" joint="r15_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r15_Joint5" joint="r15_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r15_Gripper" joint="r15_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r16_Joint1" joint="r16_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r16_Joint2" joint="r16_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r16_Joint3" joint="r16_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r16_Joint4" joint="r16_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r16_Joint5" joint="r16_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r16_Gripper" joint="r16_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r17_Joint1" joint="r17_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r17_Joint2" joint="r17_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r17_Joint3" joint="r17_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r17_Joint4" joint="r17_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r17_Joint5" joint="r17_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r17_Gripper" joint="r17_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r18_Joint1" joint="r18_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r18_Joint2" joint="r18_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r18_Joint3" joint="r18_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r18_Joint4" joint="r18_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r18_Joint5" joint="r18_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r18_Gripper" joint="r18_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r19_Joint1" joint="r19_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r19_Joint2" joint="r19_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r19_Joint3" joint="r19_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r19_Joint4" joint="r19_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r19_Joint5" joint="r19_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r19_Gripper" joint="r19_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r20_Joint1" joint="r20_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r20_Joint2" joint="r20_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r20_Joint3" joint="r20_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r20_Joint4" joint="r20_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r20_Joint5" joint="r20_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r20_Gripper" joint="r20_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r21_Joint1" joint="r21_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r21_Joint2" joint="r21_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r21_Joint3" joint="r21_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r21_Joint4" joint="r21_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r21_Joint5" joint="r21_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r21_Gripper" joint="r21_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r22_Joint1" joint="r22_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r22_Joint2" joint="r22_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r22_Joint3" joint="r22_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r22_Joint4" joint="r22_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r22_Joint5" joint="r22_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r22_Gripper" joint="r22_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r23_Joint1" joint="r23_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r23_Joint2" joint="r23_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r23_Joint3" joint="r23_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r23_Joint4" joint="r23_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r23_Joint5" joint="r23_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r23_Gripper" joint="r23_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r24_Joint1" joint="r24_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r24_Joint2" joint="r24_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r24_Joint3" joint="r24_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r24_Joint4" joint="r24_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r24_Joint5" joint="r24_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r24_Gripper" joint="r24_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r25_Joint1" joint="r25_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r25_Joint2" joint="r25_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r25_Joint3" joint="r25_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r25_Joint4" joint="r25_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r25_Joint5" joint="r25_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r25_Gripper" joint="r25_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r26_Joint1" joint="r26_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r26_Joint2" joint="r26_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r26_Joint3" joint="r26_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r26_Joint4" joint="r26_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r26_Joint5" joint="r26_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r26_Gripper" joint="r26_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r27_Joint1" joint="r27_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r27_Joint2" joint="r27_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r27_Joint3" joint="r27_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r27_Joint4" joint="r27_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r27_Joint5" joint="r27_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r27_Gripper" joint="r27_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r28_Joint1" joint="r28_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r28_Joint2" joint="r28_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r28_Joint3" joint="r28_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r28_Joint4" joint="r28_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r28_Joint5" joint="r28_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r28_Gripper" joint="r28_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r29_Joint1" joint="r29_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r29_Joint2" joint="r29_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r29_Joint3" joint="r29_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r29_Joint4" joint="r29_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r29_Joint5" joint="r29_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r29_Gripper" joint="r29_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r30_Joint1" joint="r30_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r30_Joint2" joint="r30_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r30_Joint3" joint="r30_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r30_Joint4" joint="r30_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r30_Joint5" joint="r30_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r30_Gripper" joint="r30_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r31_Joint1" joint="r31_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r31_Joint2" joint="r31_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r31_Joint3" joint="r31_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r31_Joint4" joint="r31_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r31_Joint5" joint="r31_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r31_Gripper" joint="r31_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r32_Joint1" joint="r32_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r32_Joint2" joint="r32_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r32_Joint3" joint="r32_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r32_Joint4" joint="r32_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r32_Joint5" joint="r32_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r32_Gripper" joint="r32_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r33_Joint1" joint="r33_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r33_Joint2" joint="r33_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r33_Joint3" joint="r33_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r33_Joint4" joint="r33_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r33_Joint5" joint="r33_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r33_Gripper" joint="r33_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r34_Joint1" joint="r34_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r34_Joint2" joint="r34_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r34_Joint3" joint="r34_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r34_Joint4" joint="r34_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r34_Joint5" joint="r34_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r34_Gripper" joint="r34_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r35_Joint1" joint="r35_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r35_Joint2" joint="r35_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r35_Joint3" joint="r35_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r35_Joint4" joint="r35_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r35_Joint5" joint="r35_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r35_Gripper" joint="r35_Gripper" inheritrange="1"/>
+    <position class="Joint1" name="r36_Joint1" joint="r36_Joint1" inheritrange="1"/>
+    <position class="Joint2" name="r36_Joint2" joint="r36_Joint2" inheritrange="1"/>
+    <position class="Joint3" name="r36_Joint3" joint="r36_Joint3" inheritrange="1"/>
+    <position class="Joint4" name="r36_Joint4" joint="r36_Joint4" inheritrange="1"/>
+    <position class="Joint5" name="r36_Joint5" joint="r36_Joint5" inheritrange="1"/>
+    <position class="Gripper" name="r36_Gripper" joint="r36_Gripper" inheritrange="1"/>
   </actuator>
 
   <contact>
@@ -747,10 +2603,153 @@
     <exclude body1="r9_link5" body2="r9_link6"/>
     <exclude body1="r9_link5" body2="r9_link7"/>
     <exclude body1="r9_link6" body2="r9_link7"/>
+    <exclude body1="r10_link0" body2="r10_link1"/>
+    <exclude body1="r10_link5" body2="r10_link6"/>
+    <exclude body1="r10_link5" body2="r10_link7"/>
+    <exclude body1="r10_link6" body2="r10_link7"/>
+    <exclude body1="r11_link0" body2="r11_link1"/>
+    <exclude body1="r11_link5" body2="r11_link6"/>
+    <exclude body1="r11_link5" body2="r11_link7"/>
+    <exclude body1="r11_link6" body2="r11_link7"/>
+    <exclude body1="r12_link0" body2="r12_link1"/>
+    <exclude body1="r12_link5" body2="r12_link6"/>
+    <exclude body1="r12_link5" body2="r12_link7"/>
+    <exclude body1="r12_link6" body2="r12_link7"/>
+    <exclude body1="r13_link0" body2="r13_link1"/>
+    <exclude body1="r13_link5" body2="r13_link6"/>
+    <exclude body1="r13_link5" body2="r13_link7"/>
+    <exclude body1="r13_link6" body2="r13_link7"/>
+    <exclude body1="r14_link0" body2="r14_link1"/>
+    <exclude body1="r14_link5" body2="r14_link6"/>
+    <exclude body1="r14_link5" body2="r14_link7"/>
+    <exclude body1="r14_link6" body2="r14_link7"/>
+    <exclude body1="r15_link0" body2="r15_link1"/>
+    <exclude body1="r15_link5" body2="r15_link6"/>
+    <exclude body1="r15_link5" body2="r15_link7"/>
+    <exclude body1="r15_link6" body2="r15_link7"/>
+    <exclude body1="r16_link0" body2="r16_link1"/>
+    <exclude body1="r16_link5" body2="r16_link6"/>
+    <exclude body1="r16_link5" body2="r16_link7"/>
+    <exclude body1="r16_link6" body2="r16_link7"/>
+    <exclude body1="r17_link0" body2="r17_link1"/>
+    <exclude body1="r17_link5" body2="r17_link6"/>
+    <exclude body1="r17_link5" body2="r17_link7"/>
+    <exclude body1="r17_link6" body2="r17_link7"/>
+    <exclude body1="r18_link0" body2="r18_link1"/>
+    <exclude body1="r18_link5" body2="r18_link6"/>
+    <exclude body1="r18_link5" body2="r18_link7"/>
+    <exclude body1="r18_link6" body2="r18_link7"/>
+    <exclude body1="r19_link0" body2="r19_link1"/>
+    <exclude body1="r19_link5" body2="r19_link6"/>
+    <exclude body1="r19_link5" body2="r19_link7"/>
+    <exclude body1="r19_link6" body2="r19_link7"/>
+    <exclude body1="r20_link0" body2="r20_link1"/>
+    <exclude body1="r20_link5" body2="r20_link6"/>
+    <exclude body1="r20_link5" body2="r20_link7"/>
+    <exclude body1="r20_link6" body2="r20_link7"/>
+    <exclude body1="r21_link0" body2="r21_link1"/>
+    <exclude body1="r21_link5" body2="r21_link6"/>
+    <exclude body1="r21_link5" body2="r21_link7"/>
+    <exclude body1="r21_link6" body2="r21_link7"/>
+    <exclude body1="r22_link0" body2="r22_link1"/>
+    <exclude body1="r22_link5" body2="r22_link6"/>
+    <exclude body1="r22_link5" body2="r22_link7"/>
+    <exclude body1="r22_link6" body2="r22_link7"/>
+    <exclude body1="r23_link0" body2="r23_link1"/>
+    <exclude body1="r23_link5" body2="r23_link6"/>
+    <exclude body1="r23_link5" body2="r23_link7"/>
+    <exclude body1="r23_link6" body2="r23_link7"/>
+    <exclude body1="r24_link0" body2="r24_link1"/>
+    <exclude body1="r24_link5" body2="r24_link6"/>
+    <exclude body1="r24_link5" body2="r24_link7"/>
+    <exclude body1="r24_link6" body2="r24_link7"/>
+    <exclude body1="r25_link0" body2="r25_link1"/>
+    <exclude body1="r25_link5" body2="r25_link6"/>
+    <exclude body1="r25_link5" body2="r25_link7"/>
+    <exclude body1="r25_link6" body2="r25_link7"/>
+    <exclude body1="r26_link0" body2="r26_link1"/>
+    <exclude body1="r26_link5" body2="r26_link6"/>
+    <exclude body1="r26_link5" body2="r26_link7"/>
+    <exclude body1="r26_link6" body2="r26_link7"/>
+    <exclude body1="r27_link0" body2="r27_link1"/>
+    <exclude body1="r27_link5" body2="r27_link6"/>
+    <exclude body1="r27_link5" body2="r27_link7"/>
+    <exclude body1="r27_link6" body2="r27_link7"/>
+    <exclude body1="r28_link0" body2="r28_link1"/>
+    <exclude body1="r28_link5" body2="r28_link6"/>
+    <exclude body1="r28_link5" body2="r28_link7"/>
+    <exclude body1="r28_link6" body2="r28_link7"/>
+    <exclude body1="r29_link0" body2="r29_link1"/>
+    <exclude body1="r29_link5" body2="r29_link6"/>
+    <exclude body1="r29_link5" body2="r29_link7"/>
+    <exclude body1="r29_link6" body2="r29_link7"/>
+    <exclude body1="r30_link0" body2="r30_link1"/>
+    <exclude body1="r30_link5" body2="r30_link6"/>
+    <exclude body1="r30_link5" body2="r30_link7"/>
+    <exclude body1="r30_link6" body2="r30_link7"/>
+    <exclude body1="r31_link0" body2="r31_link1"/>
+    <exclude body1="r31_link5" body2="r31_link6"/>
+    <exclude body1="r31_link5" body2="r31_link7"/>
+    <exclude body1="r31_link6" body2="r31_link7"/>
+    <exclude body1="r32_link0" body2="r32_link1"/>
+    <exclude body1="r32_link5" body2="r32_link6"/>
+    <exclude body1="r32_link5" body2="r32_link7"/>
+    <exclude body1="r32_link6" body2="r32_link7"/>
+    <exclude body1="r33_link0" body2="r33_link1"/>
+    <exclude body1="r33_link5" body2="r33_link6"/>
+    <exclude body1="r33_link5" body2="r33_link7"/>
+    <exclude body1="r33_link6" body2="r33_link7"/>
+    <exclude body1="r34_link0" body2="r34_link1"/>
+    <exclude body1="r34_link5" body2="r34_link6"/>
+    <exclude body1="r34_link5" body2="r34_link7"/>
+    <exclude body1="r34_link6" body2="r34_link7"/>
+    <exclude body1="r35_link0" body2="r35_link1"/>
+    <exclude body1="r35_link5" body2="r35_link6"/>
+    <exclude body1="r35_link5" body2="r35_link7"/>
+    <exclude body1="r35_link6" body2="r35_link7"/>
+    <exclude body1="r36_link0" body2="r36_link1"/>
+    <exclude body1="r36_link5" body2="r36_link6"/>
+    <exclude body1="r36_link5" body2="r36_link7"/>
+    <exclude body1="r36_link6" body2="r36_link7"/>
   </contact>
 
   <equality>
-    <joint joint1="r1_Gripper_mimic" joint2="r1_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r2_Gripper_mimic" joint2="r2_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r3_Gripper_mimic" joint2="r3_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r4_Gripper_mimic" joint2="r4_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r5_Gripper_mimic" joint2="r5_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r6_Gripper_mimic" joint2="r6_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r7_Gripper_mimic" joint2="r7_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r8_Gripper_mimic" joint2="r8_Gripper" polycoef="0 -1 0 0 0"/>    <joint joint1="r9_Gripper_mimic" joint2="r9_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r1_Gripper_mimic" joint2="r1_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r2_Gripper_mimic" joint2="r2_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r3_Gripper_mimic" joint2="r3_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r4_Gripper_mimic" joint2="r4_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r5_Gripper_mimic" joint2="r5_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r6_Gripper_mimic" joint2="r6_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r7_Gripper_mimic" joint2="r7_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r8_Gripper_mimic" joint2="r8_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r9_Gripper_mimic" joint2="r9_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r10_Gripper_mimic" joint2="r10_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r11_Gripper_mimic" joint2="r11_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r12_Gripper_mimic" joint2="r12_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r13_Gripper_mimic" joint2="r13_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r14_Gripper_mimic" joint2="r14_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r15_Gripper_mimic" joint2="r15_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r16_Gripper_mimic" joint2="r16_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r17_Gripper_mimic" joint2="r17_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r18_Gripper_mimic" joint2="r18_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r19_Gripper_mimic" joint2="r19_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r20_Gripper_mimic" joint2="r20_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r21_Gripper_mimic" joint2="r21_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r22_Gripper_mimic" joint2="r22_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r23_Gripper_mimic" joint2="r23_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r24_Gripper_mimic" joint2="r24_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r25_Gripper_mimic" joint2="r25_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r26_Gripper_mimic" joint2="r26_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r27_Gripper_mimic" joint2="r27_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r28_Gripper_mimic" joint2="r28_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r29_Gripper_mimic" joint2="r29_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r30_Gripper_mimic" joint2="r30_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r31_Gripper_mimic" joint2="r31_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r32_Gripper_mimic" joint2="r32_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r33_Gripper_mimic" joint2="r33_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r34_Gripper_mimic" joint2="r34_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r35_Gripper_mimic" joint2="r35_Gripper" polycoef="0 -1 0 0 0"/>
+    <joint joint1="r36_Gripper_mimic" joint2="r36_Gripper" polycoef="0 -1 0 0 0"/>
   </equality>
 
 </mujoco>

@@ -1,3 +1,6 @@
+import os
+import time
+
 from modules.base_bt_nodes import Node, Status
 from rclpy.action import ActionClient
 from action_msgs.msg import GoalStatus
@@ -42,10 +45,19 @@ class ActionWithROSAction(Node):
     """
     심플 ROS Action 클라이언트 베이스.
       - action_spec: (ActionType, action_name)
-      - _fingerprint(): 목표 바뀜 판정 (None이면 실행 불가)
       - _build_goal(): Goal 생성
       - _interpret_result(): 완료 시 SUCCESS/FAILURE 매핑
+
+    추가 기능:
+      - 'sending'/'running' 단계에서 타임아웃이 지나면 'idle'로 복귀하여 재시도.
+        고부하 상황(36 robot 동시 dispatch)에서 callback 누락으로 인한 무한 RUNNING 방지.
     """
+
+    # 클래스 레벨 기본값 (필요시 환경변수로 조정)
+    SEND_TIMEOUT_SEC = float(os.environ.get("BT_ACTION_SEND_TIMEOUT", "8.0"))
+    RUN_TIMEOUT_SEC = float(os.environ.get("BT_ACTION_RUN_TIMEOUT", "60.0"))
+    MAX_RETRIES = int(os.environ.get("BT_ACTION_MAX_RETRIES", "3"))
+
     def __init__(self, name, agent, action_spec):
         super().__init__(name)
         self.ros = agent.ros_bridge
@@ -54,34 +66,39 @@ class ActionWithROSAction(Node):
 
         self._goal_handle = None
         self._result_future = None
-        self._phase = 'idle'       # 'idle' -> 'sending' -> 'running'
+        self._phase = 'idle'                # 'idle' -> 'sending' -> 'running'
+        self._phase_started_at = 0.0        # time.monotonic() 기준
+        self._retry_count = 0
 
         # For PA-BT
         self.type = "Action"
 
     def _build_goal(self, agent, blackboard):
-        # 하위 클래스에서 구현
-        # Action Request가 보내질 때 실행되는 함수
-        raise NotImplementedError   
+        raise NotImplementedError
 
     def _on_running(self, agent, blackboard):
-        # 하위 클래스에서 구현
-        # Action Request가 한 번 시작되고 나면서 BT가 Tick이 될 때 실행되는 함수
-        # 예) ROS Action Server로 요청을 하고 난 이후, 실시간으로 위치가 바뀌는 Target에 대한 정보를 ROS Topic으로 공유
         pass
 
     def _interpret_result(self, result, agent, blackboard, status_code=None):
-        # 기본 매핑: SUCCEEDED → SUCCESS, 그 외 → FAILURE
-        # 필요 시 하위 클래스에서 오버라이드
         if status_code == GoalStatus.STATUS_SUCCEEDED:
             return Status.SUCCESS
         return Status.FAILURE
 
+    def _reset_phase(self):
+        self._phase = 'idle'
+        self._goal_handle = None
+        self._result_future = None
+        self._phase_started_at = 0.0
 
     async def run(self, agent, blackboard):
-        # Action Request 송신
+        import time
+        now = time.monotonic()
+
+        # ─────────────────────────────────────────────
+        # IDLE: 처음 진입 또는 재시도 대기
+        # ─────────────────────────────────────────────
         if self._phase == 'idle':
-            if not self.client.wait_for_server(timeout_sec=0.0): # 서버가 아직 준비가 안된 상황 고려
+            if not self.client.wait_for_server(timeout_sec=0.0):
                 self.status = Status.RUNNING
                 return self.status
 
@@ -92,32 +109,74 @@ class ActionWithROSAction(Node):
 
             self.client.send_goal_async(goal).add_done_callback(self._on_goal_response)
             self._phase = 'sending'
+            self._phase_started_at = now
             self.status = Status.RUNNING
             return self.status
 
-        # Action Request를 송신했으나 아직 Acceptance Receipt를 못 받은 상황
+        # ─────────────────────────────────────────────
+        # SENDING: goal accept 응답 대기 + 타임아웃
+        # ─────────────────────────────────────────────
         if self._phase == 'sending':
+            elapsed = now - self._phase_started_at
+
+            if elapsed > self.SEND_TIMEOUT_SEC:
+                self._retry_count += 1
+                print(
+                    f"[{self.name}] send-phase timeout after {elapsed:.1f}s, "
+                    f"retry {self._retry_count}/{self.MAX_RETRIES}"
+                )
+
+                if self._retry_count > self.MAX_RETRIES:
+                    print(f"[{self.name}] giving up after {self.MAX_RETRIES} retries")
+                    self._reset_phase()
+                    self._retry_count = 0
+                    self.status = Status.FAILURE
+                    return self.status
+
+                # idle로 복귀하여 다음 tick에 재전송
+                self._reset_phase()
+
             self.status = Status.RUNNING
             return self.status
 
-        # Action Request를 수신하여 진행되는 도중
+        # ─────────────────────────────────────────────
+        # RUNNING: result 대기 + 타임아웃
+        # ─────────────────────────────────────────────
         if self._phase == 'running':
+            elapsed = now - self._phase_started_at
+
             if self._result_future and self._result_future.done():
                 try:
-                    res = self._result_future.result()   # <- get_result 응답
-                    self.status = self._interpret_result(res.result, agent, blackboard, res.status)
+                    res = self._result_future.result()
+                    self.status = self._interpret_result(
+                        res.result, agent, blackboard, res.status
+                    )
                 except Exception:
-                    # 서버 사망 등으로 future가 exception/cancel된 경우
                     self.status = Status.FAILURE
-                self._phase = 'idle'
+
+                self._reset_phase()
+                self._retry_count = 0
                 return self.status
-            # 서버가 도중에 죽었는지 확인
+
             if not self.client.wait_for_server(timeout_sec=0.0):
-                self._phase = 'idle'
+                print(f"[{self.name}] action server gone during run")
+                self._reset_phase()
                 self.status = Status.FAILURE
                 return self.status
+
+            if elapsed > self.RUN_TIMEOUT_SEC:
+                print(
+                    f"[{self.name}] run-phase timeout after {elapsed:.1f}s, "
+                    f"giving up (no retry on running phase)"
+                )
+                # running 단계에서 멈추면 sim 쪽에 이미 명령이 진행 중일 수 있어
+                # 재시도하지 말고 FAILURE로 종료. allocation에서 다시 잡힘.
+                self._reset_phase()
+                self._retry_count = 0
+                self.status = Status.FAILURE
+                return self.status
+
             self.status = self._on_running(agent, blackboard)
-             
             return self.status
 
         self.status = Status.RUNNING
@@ -127,21 +186,18 @@ class ActionWithROSAction(Node):
         try:
             self._goal_handle = future.result()
         except Exception:
-            # 서버 사망 등으로 goal response를 못 받은 경우
-            self._phase = 'idle'
+            self._reset_phase()
             return
+
         if not self._goal_handle.accepted:
-            self._phase = 'idle'
+            self._reset_phase()
             return
+
         self._result_future = self._goal_handle.get_result_async()
         self._phase = 'running'
-
-    # Action Request 취소: BT에서 이것이 반복되면서 nav_action_server에 cancel_goal_async()가 여러 번 호출되면서 불안정해짐. 
-    # def halt(self):
-    #     if self._goal_handle is not None:
-    #         self._goal_handle.cancel_goal_async()
-    #     self._phase = 'idle'
-
+        # running 단계 진입 시점 갱신 — sending에 머문 시간은 timeout에서 빼줌
+        import time
+        self._phase_started_at = time.monotonic()
 
 class ActionWithROSService(Node):
     """

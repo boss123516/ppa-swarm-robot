@@ -92,11 +92,11 @@ TOTAL_ROBOTS = (GRID_SIZE - 1) ** 2
 # ---------------------------------------------------------------------
 # AllocationCheck에서 next_move proposal을 모으기 위해 기다리는 tick 수.
 # bt_tick_rate=1.0이면 2 tick = 약 2초.
-ALLOCATION_ANNOUNCE_TICKS = 2
+ALLOCATION_ANNOUNCE_TICKS = 0
 
 # winner가 Place/Home까지 끝난 뒤, loser들이 바로 다음 allocation으로 들어가지 않고
 # topic/sim_state 정리 시간을 확보하기 위한 cooldown tick 수.
-POST_WINNER_COOLDOWN_TICKS = 2
+POST_WINNER_COOLDOWN_TICKS = 0
 
 
 # ---------------------------------------------------------------------
@@ -238,17 +238,90 @@ def normalize_xml_var(value: Any) -> str:
 # ---------------------------------------------------------------------
 # Shared ROS context per py_bt_ros Agent
 # ---------------------------------------------------------------------
+
+# 모듈 레벨 공유 상태 — 모든 agent가 같은 dict reference를 본다
+_SHARED_CUBE_STATES: dict = {}
+_SHARED_NEXT_MOVES: dict = {}
+_SHARED_SUBS_INITIALIZED = False
+_SHARED_SUB_LOCK = __import__("threading").Lock()
+
+
+def _init_shared_subscriptions(node) -> None:
+    """
+    /sim_state 1개 + /robot_i/next_move TOTAL_ROBOTS개 subscription을
+    모듈 레벨에서 단 한 번만 만든다.
+
+    이전 구조:
+        16개 agent × (1 sim_state + 16 next_move) = 272 sub on single node.
+        SingleThreadedExecutor에선 callback이 직렬화돼서 처리량 한계.
+
+    개선:
+        sub 17개로 축소 + ReentrantCallbackGroup으로 병렬 callback 허용.
+    """
+    global _SHARED_SUBS_INITIALIZED
+
+    with _SHARED_SUB_LOCK:
+        if _SHARED_SUBS_INITIALIZED:
+            return
+
+        _SHARED_SUBS_INITIALIZED = True
+
+        from rclpy.callback_groups import ReentrantCallbackGroup
+        cb_group = ReentrantCallbackGroup()
+
+        def _on_sim_state(msg: String):
+            try:
+                data = json.loads(msg.data)
+                cube_states = data.get("cube_states", {})
+                if cube_states:
+                    # in-place 업데이트 — agent들이 같은 dict reference를 들고 있다
+                    _SHARED_CUBE_STATES.clear()
+                    _SHARED_CUBE_STATES.update(cube_states)
+            except Exception as e:
+                print(f"[swarm_robot] /sim_state parse error: {e}")
+
+        node.create_subscription(
+            String,
+            "/sim_state",
+            _on_sim_state,
+            10,
+            callback_group=cb_group,
+        )
+
+        for rid in range(1, TOTAL_ROBOTS + 1):
+            def _make_cb(robot_id_for_cb: int):
+                def _on_next_move(msg: String):
+                    try:
+                        data = json.loads(msg.data)
+                        if not data.get("valid", False):
+                            _SHARED_NEXT_MOVES.pop(robot_id_for_cb, None)
+                            return
+                        _SHARED_NEXT_MOVES[robot_id_for_cb] = data
+                    except Exception as e:
+                        print(
+                            f"[swarm_robot] /robot_{robot_id_for_cb}/next_move "
+                            f"parse error: {e}"
+                        )
+                return _on_next_move
+
+            node.create_subscription(
+                String,
+                f"/robot_{rid}/next_move",
+                _make_cb(rid),
+                10,
+                callback_group=cb_group,
+            )
+
+        print(
+            f"[swarm_robot] shared subscriptions initialized "
+            f"(1 sim_state + {TOTAL_ROBOTS} next_move subs, ReentrantCallbackGroup)"
+        )
+
+
 def ensure_swarm_context(agent, blackboard) -> dict:
     """
-    각 py_bt_ros process 안에서 한 번만 ROS topic pub/sub을 생성한다.
-
-    blackboard["__swarm_ctx"] 구조:
-        {
-            "robot_id": int,
-            "cube_states": dict,
-            "next_moves": dict,
-            "next_move_pub": Publisher
-        }
+    각 agent마다 한 번만 publisher와 ctx dict을 준비한다.
+    cube_states / next_moves는 모듈 레벨 dict의 reference를 공유한다.
     """
     if "__swarm_ctx" in blackboard:
         return blackboard["__swarm_ctx"]
@@ -256,63 +329,19 @@ def ensure_swarm_context(agent, blackboard) -> dict:
     robot_id = robot_id_from_agent(agent)
     node = agent.ros_bridge.node
 
+    # 공유 sub은 첫 호출 때 한 번만 생성 (모듈 레벨 1회)
+    _init_shared_subscriptions(node)
+
     ctx = {
         "robot_id": robot_id,
-        "cube_states": {},
-        "next_moves": {},
+        "cube_states": _SHARED_CUBE_STATES,   # 모든 agent가 같은 dict 본다
+        "next_moves": _SHARED_NEXT_MOVES,     # 동일
         "next_move_pub": node.create_publisher(
             String,
             f"/robot_{robot_id}/next_move",
             10,
         ),
     }
-
-    # /sim_state subscriber
-    def _on_sim_state(msg: String):
-        try:
-            data = json.loads(msg.data)
-            cube_states = data.get("cube_states", {})
-
-            if cube_states:
-                ctx["cube_states"] = cube_states
-
-        except Exception as e:
-            print(f"[swarm_robot] /sim_state parse error: {e}")
-
-    node.create_subscription(
-        String,
-        "/sim_state",
-        _on_sim_state,
-        10,
-    )
-
-    # /robot_i/next_move subscribers
-    for rid in range(1, TOTAL_ROBOTS + 1):
-        def _make_cb(robot_id_for_cb: int):
-            def _on_next_move(msg: String):
-                try:
-                    data = json.loads(msg.data)
-
-                    if not data.get("valid", False):
-                        ctx["next_moves"].pop(robot_id_for_cb, None)
-                        return
-
-                    ctx["next_moves"][robot_id_for_cb] = data
-
-                except Exception as e:
-                    print(
-                        f"[swarm_robot] /robot_{robot_id_for_cb}/next_move "
-                        f"parse error: {e}"
-                    )
-
-            return _on_next_move
-
-        node.create_subscription(
-            String,
-            f"/robot_{rid}/next_move",
-            _make_cb(rid),
-            10,
-        )
 
     blackboard["__swarm_ctx"] = ctx
 
