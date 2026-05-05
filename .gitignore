@@ -79,3 +79,8 @@ Plan1_ppa_ko.md
 ppa-swarm-robot-bt/
 Plan1_ppa.md
 Plan1_ppa_ko.md
+
+# Exclude PPA experiment workspace from free-form baseline repo
+ppa-swarm-robot-bt/
+Plan1_ppa.md
+Plan1_ppa_ko.md
