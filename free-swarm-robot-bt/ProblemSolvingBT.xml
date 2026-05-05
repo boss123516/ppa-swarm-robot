@@ -1,6 +1,0 @@
-<Sequence>
-  <Reach zone="{cube_current_zone}"/>
-  <Pick cube="{target_cube}"/>
-  <Reach zone="{closer_zone}"/>
-  <Place zone="{closer_zone}"/>
-</Sequence>

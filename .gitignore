@@ -84,3 +84,8 @@ Plan1_ppa_ko.md
 ppa-swarm-robot-bt/
 Plan1_ppa.md
 Plan1_ppa_ko.md
+
+# Free-form workspace excluded from PPA repo
+free-swarm-robot-bt/
+plan1_free.md
+review1.md
