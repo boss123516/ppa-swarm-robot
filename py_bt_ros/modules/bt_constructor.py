@@ -77,8 +77,9 @@ def _parse_xml_to_bt(xml_node, *, bt_module, mission_bt_module, agent, top_xml_p
 
     if node_type in BTNodeList.CONTROL_NODES:
         control_class = getattr(bt_module, node_type)
-        return control_class(node_type, children=children, **attrib)
-
+        node_name = attrib.pop("name", node_type)
+        return control_class(node_name, children=children, **attrib)
+    
     elif node_type in BTNodeList.DECORATOR_NODES:
         decorator_class = getattr(bt_module, node_type)
         if len(children) != 1:
@@ -88,7 +89,7 @@ def _parse_xml_to_bt(xml_node, *, bt_module, mission_bt_module, agent, top_xml_p
     elif node_type in (BTNodeList.ACTION_NODES + BTNodeList.CONDITION_NODES):
         action_class = getattr(bt_module, node_type)
         return action_class(node_type, agent, **attrib)
-
+    
     elif node_type == "BehaviorTree":  # Root
         if not children:
             raise ValueError("[ERROR] <BehaviorTree> has no child node.")

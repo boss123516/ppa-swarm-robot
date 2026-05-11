@@ -1,5 +1,5 @@
 scenario:
-  environment: scenarios.swarm_robot
+  environment: scenarios.swarm_robot_free
 
 agent:
   namespaces: "/robot_1"
@@ -14,5 +14,5 @@ bt_runner:
   profiling_mode: False
 
 swarm:
-  grid_size: 7
+  grid_size: 9
   allocation_rounds: 8

@@ -506,6 +506,76 @@ class SimActionServer(Node):
         """Execute Reach action with direct joints only."""
         return self.input_joint(goal_handle, Reach, "Reach", "REACHING")
 
+    def _set_cube_color(self, obj_name: str, rgba):
+        """
+        Spawned cube geom 색상 변경.
+
+        MuJoCo XML 기준:
+            body name = obj_task3
+            geom name = obj_task3_geom
+
+        obj_name 예:
+            obj_task1
+            obj_task2
+            obj_task3
+        """
+        geom_name = f"{obj_name}_geom"
+
+        try:
+            geom_id = mujoco.mj_name2id(
+                self.sim.model,
+                mujoco.mjtObj.mjOBJ_GEOM,
+                geom_name,
+            )
+
+            if geom_id < 0:
+                self.get_logger().warn(
+                    f"[CUBE COLOR] geom not found: {geom_name}"
+                )
+                return False
+
+            self.sim.model.geom_rgba[geom_id] = rgba
+
+            self.get_logger().info(
+                f"[CUBE COLOR] {obj_name} ({geom_name}) rgba={rgba}"
+            )
+            return True
+
+        except Exception as e:
+            self.get_logger().warn(
+                f"[CUBE COLOR] failed for {obj_name}: {e}"
+            )
+            return False
+        
+    def _count_available_task_objects(self) -> int:
+        """
+        MuJoCo model 안에 실제로 존재하는 obj_taskN body 개수를 센다.
+
+        이유:
+            sim_action_server.py에서는 max_task_objects를 16으로 기대하지만,
+            XML에 obj_task4까지만 있으면 obj_task5 spawn에서 실패한다.
+        """
+        count = 0
+
+        for i in range(1, 100):
+            body_name = f"obj_task{i}"
+
+            try:
+                body_id = mujoco.mj_name2id(
+                    self.sim.model,
+                    mujoco.mjtObj.mjOBJ_BODY,
+                    body_name,
+                )
+            except Exception:
+                body_id = -1
+
+            if body_id < 0:
+                break
+
+            count += 1
+
+        return count
+
     # ──────────────────────────────────────────────
     # /task_spec subscriber
     # ──────────────────────────────────────────────
@@ -516,16 +586,17 @@ class SimActionServer(Node):
         Expected format:
         {
           "cubes": {
-            "C1": {"from_zone": 4, "to_zone": 11},
-            "C2": {"from_zone": 5, "to_zone": 16}
+            "C1": {"from_zone": 4, "to_zone": 11, "type": "target"},
+            "C2": {"from_zone": 5, "to_zone": 16, "type": "target"},
+            "D1": {"from_zone": 6, "to_zone": null, "type": "dummy"}
           }
         }
 
         동작:
         - 기존 spawned cube를 숨김
-        - obj_taskN을 from_zone으로 spawn
-        - goal_markerN을 to_zone에 표시
-        - cube_id ↔ obj_taskN ↔ goal 정보 저장
+        - target cube는 obj_taskN을 from_zone에 spawn하고 goal marker 표시
+        - dummy cube는 obj_taskN을 from_zone에 spawn만 하고 goal marker는 표시하지 않음
+        - cube_id ↔ obj_taskN ↔ goal/type 정보 저장
         """
         try:
             task_spec = json.loads(msg.data)
@@ -540,7 +611,6 @@ class SimActionServer(Node):
 
         self.get_logger().info(f"[TASK_SPEC] received: {task_spec}")
 
-
         with self._sim_lock:
             # 기존 cube reset
             for cube_id, info in list(self._cube_goals.items()):
@@ -553,9 +623,11 @@ class SimActionServer(Node):
 
             self._cube_goals.clear()
 
-            # 새 task cube spawn
-            max_task_objects = 16
+            max_task_objects = self._count_available_task_objects()
 
+            if max_task_objects <= 0:
+                self.get_logger().error("[TASK_SPEC] no obj_taskN bodies found in MuJoCo XML")
+                return
             for marker_id, (cube_id, pos) in enumerate(cubes.items(), start=1):
                 if marker_id > max_task_objects:
                     self.get_logger().warn(
@@ -563,15 +635,33 @@ class SimActionServer(Node):
                     )
                     continue
 
-                try:
-                    from_zone = int(pos["from_zone"])
-                    to_zone = int(pos["to_zone"])
-                except Exception as e:
-                    self.get_logger().warn(f"{cube_id} zone 파싱 실패: {e}")
+                if not isinstance(pos, dict):
+                    self.get_logger().warn(f"{cube_id} spec이 dict가 아님: {pos}")
                     continue
 
+                cube_type = str(pos.get("type", "target")).lower()
+                is_dummy = cube_type == "dummy" or str(cube_id).upper().startswith("D")
+
                 try:
-                    cube_num = int(str(cube_id).replace("C", ""))
+                    from_zone = int(pos["from_zone"])
+                except Exception as e:
+                    self.get_logger().warn(f"{cube_id} from_zone 파싱 실패: {e}")
+                    continue
+
+                to_zone = None
+
+                # dummy cube는 목적지가 없으므로 to_zone을 파싱하지 않는다.
+                if not is_dummy:
+                    try:
+                        to_zone = int(pos["to_zone"])
+                    except Exception as e:
+                        self.get_logger().warn(f"{cube_id} to_zone 파싱 실패: {e}")
+                        continue
+
+                # C1 -> obj_task1, D1 -> obj_task1과 충돌하면 안 되므로
+                # marker_id 기반 fallback을 유지하되, 숫자 suffix가 있으면 우선 사용한다.
+                try:
+                    cube_num = int("".join(ch for ch in str(cube_id) if ch.isdigit()))
                 except Exception:
                     cube_num = marker_id
 
@@ -581,8 +671,21 @@ class SimActionServer(Node):
                     )
                     continue
 
-                obj_name = f"obj_task{cube_num}"
-                marker_id_for_cube = cube_num
+                # 기존 C1/C2는 obj_task1/obj_task2 유지.
+                # D1이 C1과 같은 obj_task1을 쓰면 충돌하므로 dummy는 marker_id를 우선 사용.
+                if is_dummy:
+                    obj_index = marker_id
+                else:
+                    obj_index = cube_num
+
+                if obj_index < 1 or obj_index > max_task_objects:
+                    self.get_logger().warn(
+                        f"오브젝트 부족: {cube_id} 스킵. obj_index={obj_index}, 최대 {max_task_objects}개"
+                    )
+                    continue
+
+                obj_name = f"obj_task{obj_index}"
+                marker_id_for_cube = obj_index
 
                 ok = self.sim.spawn_named_object_at_zone(obj_name, from_zone)
 
@@ -592,19 +695,33 @@ class SimActionServer(Node):
                     )
                     continue
 
-                marker_name = self.sim.spawn_goal_marker_at_zone(
-                    marker_id_for_cube,
-                    to_zone,
-                )
+                # dummy cube는 큐브 geom 자체를 검정색으로 표시한다.
+                if is_dummy:
+                    self._set_cube_color(obj_name, [0.0, 0.0, 0.0, 1.0])
+
+                marker_name = None
+                # target cube만 goal marker 표시
+                if not is_dummy:
+                    marker_name = self.sim.spawn_goal_marker_at_zone(
+                        marker_id_for_cube,
+                        to_zone,
+                    )
+
                 self._cube_goals[cube_id] = {
                     "obj": obj_name,
                     "goal": to_zone,
                     "marker": marker_name,
+                    "type": "dummy" if is_dummy else "target",
                 }
 
-                self.get_logger().info(
-                    f"[SPAWN] {cube_id} ({obj_name}) → zone {from_zone}, goal {to_zone}"
-                )
+                if is_dummy:
+                    self.get_logger().info(
+                        f"[SPAWN DUMMY] {cube_id} ({obj_name}) → zone {from_zone}"
+                    )
+                else:
+                    self.get_logger().info(
+                        f"[SPAWN] {cube_id} ({obj_name}) → zone {from_zone}, goal {to_zone}"
+                    )
 
             mujoco.mj_forward(self.sim.model, self.sim.data)
 
@@ -615,50 +732,111 @@ class SimActionServer(Node):
     # /sim_state publisher
     # ──────────────────────────────────────────────
     def _publish_state(self):
-        """Publish simulation state as JSON on /sim_state topic."""
+        """
+        Publish simulation state as JSON on /sim_state topic.
+
+        Naming / visibility policy:
+        - MuJoCo 내부 이름(obj_task1, obj_task2, ...)은 외부로 노출하지 않는다.
+        - 일반 BT / Free-form selection은 target cube만 본다.
+        - dummy cube는 일반 cube_states / zone_objects에 넣지 않는다.
+        - dummy cube는 ZoneFree 전용 필드(dummy_states, dummy_zone_objects)로만 publish한다.
+
+        즉:
+            cube_states       : C1, C2 같은 target만
+            zone_objects      : target cube 점유만
+            dummy_states      : D1, D2 같은 dummy만
+            dummy_zone_objects: ZoneFree가 확인할 dummy 점유만
+        """
         with self._sim_lock:
             state = self.sim.get_state()
 
-            # zone_objects 역방향 매핑: obj_name -> zone_id
+            # 내부 MuJoCo object 이름 -> logical cube id 역매핑
+            # 예: obj_task1 -> C1, obj_task3 -> D1
+            obj_to_cube_id = {
+                info["obj"]: cube_id
+                for cube_id, info in self._cube_goals.items()
+                if info.get("obj") is not None
+            }
+
+            # obj_name -> zone_id
             obj_to_zone = {
                 obj_name: zone_id
                 for zone_id, obj_name in state["zone_objects"].items()
             }
 
             cube_states = {}
+            dummy_states = {}
+            object_types = {}
 
             for cube_id, info in self._cube_goals.items():
                 obj_name = info["obj"]
-                goal = int(info["goal"])
+                cube_type = str(info.get("type", "target")).lower()
+                goal = info.get("goal")
+
+                object_types[cube_id] = cube_type
 
                 current = obj_to_zone.get(obj_name)
 
                 if current is None:
                     # 로봇이 들고 있는 중이면 holding에서 찾기
                     for rid, rstate in state["robot_states"].items():
-                        if rstate["holding"] == obj_name:
-                            # 들고 있는 동안은 정확한 zone이 애매하므로 target_zone 사용
+                        raw_holding = rstate.get("holding")
+
+                        if raw_holding == obj_name:
+                            # 들고 있는 동안 정확한 zone은 애매하므로 target_zone 사용
                             current = rstate.get("target_zone", -1)
                             break
 
-                if current is not None:
-                    cube_states[cube_id] = {
-                        "current": int(current),
-                        "goal": goal,
-                    }
+                if current is None:
+                    continue
+
+                logical_state = {
+                    "current": int(current),
+                    "goal": int(goal) if goal is not None else None,
+                    "type": cube_type,
+                }
+
+                if cube_type == "dummy":
+                    # dummy는 일반 cube_states에 넣지 않는다.
+                    dummy_states[cube_id] = logical_state
+                else:
+                    cube_states[cube_id] = logical_state
+
+            # zone_objects는 target cube만 publish한다.
+            # dummy는 여기서 제외해야 SelectContributableCube가 미리 피하지 않는다.
+            logical_zone_objects = {}
+            dummy_zone_objects = {}
+
+            for zone_id, obj_name in state["zone_objects"].items():
+                cube_id = obj_to_cube_id.get(obj_name, obj_name)
+                cube_info = self._cube_goals.get(cube_id, {})
+                cube_type = str(cube_info.get("type", "target")).lower()
+
+                if cube_type == "dummy":
+                    dummy_zone_objects[str(zone_id)] = cube_id
+                else:
+                    logical_zone_objects[str(zone_id)] = cube_id
 
             msg_data = {
                 "cube_states": cube_states,
-                "zone_objects": {
-                    str(k): v
-                    for k, v in state["zone_objects"].items()
-                },
+                "zone_objects": logical_zone_objects,
+
+                # PPA / ZoneFree 전용
+                "dummy_states": dummy_states,
+                "dummy_zone_objects": dummy_zone_objects,
+
+                "object_types": object_types,
                 "robot_states": {},
             }
 
             for rid, rstate in state["robot_states"].items():
+                raw_holding = rstate.get("holding")
+
+                # robot holding도 obj_taskN -> C1/D1로 변환
+                logical_holding = obj_to_cube_id.get(raw_holding, raw_holding)
+
                 msg_data["robot_states"][str(rid)] = {
-                    "holding": rstate["holding"],
+                    "holding": logical_holding,
                     "adjacent_zones": rstate["adjacent_zones"],
                     "status": rstate["status"],
                     "target_zone": rstate["target_zone"],
@@ -666,8 +844,7 @@ class SimActionServer(Node):
 
         msg = String()
         msg.data = json.dumps(msg_data)
-        self._state_pub.publish(msg)
-
+        self._state_pub.publish(msg)        
     # ──────────────────────────────────────────────
     # Shutdown
     # ──────────────────────────────────────────────

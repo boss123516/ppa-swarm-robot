@@ -1,0 +1,121 @@
+<?xml version="1.0" ?>
+<root BTCPP_format="4" main_tree_to_execute="PPA_IdenticalBT">
+  <BehaviorTree ID="PPA_IdenticalBT">
+    <ReactiveFallback name="Root">
+      <AllGoalsSatisfied/>
+      <ReactiveSequence name="SelectAllocateAndSolve">
+        <SelectContributableCube/>
+        <AllocationCheck/>
+        <ReactiveFallback name="MoveCubeToDestination">
+          
+      
+          <ItemAt cube="{target_cube}" zone="{closer_zone}"/>
+          
+      
+          <ReactiveSequence name="SatisfyPPAProblem">
+            
+        
+            <ReactiveFallback name="SatisfyZoneFree">
+              
+          
+              <ZoneFree zone="{closer_zone}"/>
+              
+          
+              <PublishHelpRequest robot="{robot_id}" zone="{closer_zone}"/>
+              
+        
+            </ReactiveFallback>
+            
+        
+            <ReactiveFallback name="SatisfyHolding">
+              
+          
+              <IsHolding robot="{robot_id}" cube="{target_cube}"/>
+              
+          
+              <ReactiveSequence name="AcquireObject">
+                
+            
+                <ReactiveFallback name="ReachObjectZone">
+                  
+              
+                  <RobotAt robot="{robot_id}" zone="{cube_current_zone}"/>
+                  
+              
+                  <Reach zone="{cube_current_zone}"/>
+                  
+            
+                </ReactiveFallback>
+                
+            
+                <Pick cube="{target_cube}"/>
+                
+          
+              </ReactiveSequence>
+              
+        
+            </ReactiveFallback>
+            
+        
+            <ReactiveFallback name="ReachDestination">
+              
+          
+              <RobotAt robot="{robot_id}" zone="{closer_zone}"/>
+              
+          
+              <Reach zone="{closer_zone}"/>
+              
+        
+            </ReactiveFallback>
+            
+        
+            <Place cube="{target_cube}" zone="{closer_zone}"/>
+            
+      
+          </ReactiveSequence>
+          
+    
+        </ReactiveFallback>
+        
+  
+      </ReactiveSequence>
+    </ReactiveFallback>
+  </BehaviorTree>
+  <TreeNodesModel>
+    <Condition ID="AllGoalsSatisfied"/>
+    <Condition ID="ItemAt">
+      <input_port name="cube" type="std::string"/>
+      <input_port name="zone" type="std::string"/>
+    </Condition>
+    <Condition ID="ZoneFree">
+      <input_port name="zone" type="std::string"/>
+    </Condition>
+    <Condition ID="IsHolding">
+      <input_port name="robot" type="std::string"/>
+      <input_port name="cube" type="std::string"/>
+    </Condition>
+    <Condition ID="RobotAt">
+      <input_port name="robot" type="std::string"/>
+      <input_port name="zone" type="std::string"/>
+    </Condition>
+    <Action ID="SelectContributableCube"/>
+    <Condition ID="AllocationCheck"/>
+    <Action ID="PublishHelpRequest">
+      <input_port name="robot" type="std::string"/>
+      <input_port name="zone" type="std::string"/>
+    </Action>
+    <Action ID="Reach">
+      <input_port name="zone" type="std::string"/>
+    </Action>
+    <Action ID="Pick">
+      <input_port name="cube" type="std::string"/>
+    </Action>
+    <Action ID="Place">
+      <input_port name="cube" type="std::string"/>
+      <input_port name="zone" type="std::string"/>
+    </Action>
+    <Action ID="AlwaysSuccess">
+      <input_port name="name" type="std::string"/>
+    </Action>
+  </TreeNodesModel>
+</root>

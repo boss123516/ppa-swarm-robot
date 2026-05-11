@@ -1,0 +1,12 @@
+{
+  "cubes": {
+    "C1": {
+      "from_zone": 1,
+      "to_zone": 16
+    },
+    "C2": {
+      "from_zone": 25,
+      "to_zone": 2
+    }
+  }
+}

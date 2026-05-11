@@ -1,0 +1,14 @@
+<root BTCPP_format="4">
+  <BehaviorTree ID="IdenticalBT">
+    <Sequence>
+      <SelectContributableCube/>
+      <AllocationCheck/>
+      <Sequence>
+        <Reach zone="{cube_current_zone}"/>
+        <Pick cube="{target_cube}"/>
+        <Reach zone="{closer_zone}"/>
+        <Place zone="{closer_zone}"/>
+      </Sequence>
+    </Sequence>
+  </BehaviorTree>
+</root>

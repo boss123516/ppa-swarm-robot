@@ -1,0 +1,35 @@
+{
+  "robot_plans": [
+    {
+      "robot_id": 1,
+      "tasks": [
+        {
+          "cube_id": "C1",
+          "from_zone": 1,
+          "to_zone": 6
+        }
+      ]
+    },
+    {
+      "robot_id": 5,
+      "tasks": [
+        {
+          "cube_id": "C1",
+          "from_zone": 6,
+          "to_zone": 11
+        }
+      ]
+    },
+    {
+      "robot_id": 9,
+      "tasks": [
+        {
+          "cube_id": "C1",
+          "from_zone": 11,
+          "to_zone": 16
+        }
+      ]
+    }
+  ],
+  "reasoning": "C1: 1→16 | 경로: [1, 6, 11, 16] | relay: R1(zone1→6) → R5(zone6→11) → R9(zone11→16) / C2: zone 25 → 2 경로 없음"
+}

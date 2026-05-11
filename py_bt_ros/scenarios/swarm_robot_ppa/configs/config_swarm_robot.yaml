@@ -1,0 +1,37 @@
+scenario:
+  environment: scenarios.swarm_robot_ppa
+
+agent:
+  namespaces: "/robot_1"
+  behavior_tree_xml: "default_bt.xml"
+
+bt_runner:
+  mode: ppa_gated_parallel_tick
+  bt_tick_rate: 1.0
+  bt_visualiser:
+    enabled: False
+    screen_width: 600
+    screen_height: 600
+  profiling_mode: False
+
+ppa_runner:
+  post_tick_grace: 0.5
+  idle_poll_interval: 0.2
+  idle_wait_timeout: 30.0
+  max_subticks_per_epoch: 20
+  subtick_interval: 0.2
+  force_continue_on_timeout: true
+
+swarm:
+  grid_size: 4
+  robots: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  allocation_rounds: 8
+
+  # 현재 PPA runtime은 ppa_targets.json 직접 실행 선택을 쓰지 않는다.
+  # helper task는 ZoneFree 실패 -> /ppa/help_request -> SelectContributableCube에서 생성된다.
+  # ppa_targets_path: "../ppa-swarm-robot-bt/ppa_targets.json"
+
+topics:
+  sim_state: "/sim_state"
+  task_spec: "/task_spec"
+  help_request: "/ppa/help_request"

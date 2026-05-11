@@ -28,9 +28,18 @@ def main():
 
     # IMPORTANT:
     # Import after utils.config and GRID_SIZE env are set.
-    from modules.swarm_bt_runner import SwarmBTRunner
+    env_pkg = config.get("scenario", {}).get("environment", "")
+    runner_mode = config.get("bt_runner", {}).get("mode", "")
 
-    bt_runner = SwarmBTRunner(config)
+    if env_pkg.endswith("swarm_robot_ppa") or runner_mode == "ppa_tree_tick":
+        from modules.ppa_swarm_bt_runner import PPASwarmBTRunner
+
+        bt_runner = PPASwarmBTRunner(config)
+    else:
+        from modules.swarm_bt_runner import SwarmBTRunner
+
+        bt_runner = SwarmBTRunner(config)
+
     asyncio.run(bt_runner.loop())
 
 

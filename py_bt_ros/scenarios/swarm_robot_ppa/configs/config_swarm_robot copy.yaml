@@ -1,0 +1,29 @@
+scenario:
+  environment: scenarios.swarm_robot_ppa
+
+agent:
+  namespaces: "/robot_1"
+  behavior_tree_xml: "default_bt.xml"
+
+bt_runner:
+  # PPA runner uses full-tree tick by default so ReactiveFallback/ReactiveSequence
+  # semantics in PPA_IdenticalBT.xml are preserved.
+  mode: ppa_tree_tick
+  bt_tick_rate: 1.0
+  bt_visualiser:
+    enabled: False
+    screen_width: 600
+    screen_height: 600
+  profiling_mode: False
+
+swarm:
+  grid_size: 4
+  robots: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  allocation_rounds: 8
+  # decomposition/planner targets over pure greedy free-form selection.
+  ppa_targets_path: "../ppa-swarm-robot-bt/ppa_targets.json"
+
+topics:
+  sim_state: "/sim_state"
+  task_spec: "/task_spec"
+  help_request: "/ppa/help_request"
