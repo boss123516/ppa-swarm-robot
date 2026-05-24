@@ -1,0 +1,33 @@
+scenario:
+  environment: scenarios.robot_grid
+  ppa_library_path: "scenarios/robot_grid/ppa_library.csv"
+  result_path: "scenarios/robot_grid/results"
+  grid_size: 4
+
+agent:
+  namespaces: ""
+  # behavior_tree_xml: "step_bt.xml"   # step 모드 (step_runner.py로 미리 생성) 
+  # behavior_tree_xml: "recursive_bt.xml"   # recursive 모드 (recursive_runner.py로 미리 생성)
+  # behavior_tree_xml: "input_bt.xml"   # one_step 모드 (one_step_generator.py로 미리 생성) 
+  behavior_tree_xml: "input_bt.xml"  # pa_bt / llm_direct 모드
+
+llm:
+  model_name: "gpt-5.4"
+  base_url: "https://api.openai.com"
+
+  # vLLM 로컬로 돌리려면 위 두 줄 주석 처리하고 아래 사용:
+  # model_name: "openai/gpt-oss-20b"
+  # base_url: "http://localhost:8000"
+
+bt_runner:
+  bt_tick_rate: 10.0
+  generation_mode: "pa_bt"
+  # "pa_bt"
+  # "llm_direct"
+  # "step"
+  # "recursive"
+  # "one_step"
+  bt_visualiser:
+    enabled: True
+    screen_width: 1400
+    screen_height: 1200

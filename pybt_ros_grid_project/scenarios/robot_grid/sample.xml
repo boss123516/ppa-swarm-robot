@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="robot-grid-parallel-sample">
+    <ReactiveFallback>
+      <AllGoalsSatisfied/>
+      <Sequence>
+        <StateUpdate/>
+
+        <Parallel success_count="2">
+          <Reach robot_id="R2" cell_id="2,0"/>
+          <Reach robot_id="R1" cell_id="0,2"/>
+        </Parallel>
+
+        <StateUpdate/>
+
+        <Parallel success_count="2">
+          <Pick robot_id="R1"/>
+          <Pick robot_id="R2"/>
+        </Parallel>
+
+        <StateUpdate/>
+
+        <Parallel success_count="2">
+          <Reach robot_id="R2" cell_id="1,0"/>
+          <Reach robot_id="R1" cell_id="1,1"/>
+        </Parallel>
+
+        <Parallel success_count="2">
+          <Place robot_id="R2"/>
+          <Place robot_id="R1"/>
+        </Parallel>
+
+        <Parallel success_count="2">
+          <Reach robot_id="R0" cell_id="1,0"/>
+          <Reach robot_id="R3" cell_id="1,1"/>
+        </Parallel>
+
+        <StateUpdate/>
+
+        <Parallel success_count="2">
+          <Pick robot_id="R0"/>
+          <Pick robot_id="R3"/>
+        </Parallel>
+
+        <Parallel success_count="2">
+          <Reach robot_id="R0" cell_id="1,1"/>
+          <Reach robot_id="R3" cell_id="2,1"/>
+        </Parallel>
+
+        <Parallel success_count="2">
+          <Place robot_id="R0"/>
+          <Place robot_id="R3"/>
+        </Parallel>
+
+        <StateUpdate/>
+
+        <Sequence>
+          <Reach robot_id="R1" cell_id="1,1"/>
+          <Pick robot_id="R1"/>
+          <Reach robot_id="R1" cell_id="1,2"/>
+          <Place robot_id="R1"/>
+          <StateUpdate/>
+        </Sequence>
+
+        <AllGoalsSatisfied/>
+      </Sequence>
+    </ReactiveFallback>
+  </BehaviorTree>
+
+  <TreeNodesModel>
+    <Condition ID="StateUpdate" editable="true"/>
+    <Condition ID="ItemAt" editable="true"/>
+    <Condition ID="IsHolding" editable="true"/>
+    <Condition ID="AllGoalsSatisfied" editable="true"/>
+    <Condition ID="IsCollided" editable="true"/>
+    <Action ID="Reach" editable="true"/>
+    <Action ID="Pick" editable="true"/>
+    <Action ID="Place" editable="true"/>
+  </TreeNodesModel>
+</root>

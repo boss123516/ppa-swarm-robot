@@ -1,0 +1,29 @@
+## Grid World
+- 3x3 grid. Cells are indexed as (row, col), row 0 = top, col 0 = left.
+- Grid cells: (0,0) (0,1) (0,2) / (1,0) (1,1) (1,2) / (2,0) (2,1) (2,2)
+
+## Robots and Reachable Cells
+- R0 (anchor 1,1): can reach (0,0) (0,1) (1,0) (1,1)
+- R1 (anchor 2,1): can reach (0,1) (0,2) (1,1) (1,2)
+- R2 (anchor 1,2): can reach (1,0) (1,1) (2,0) (2,1)
+- R3 (anchor 2,2): can reach (1,1) (1,2) (2,1) (2,2)
+
+## Action Nodes (XML attributes required)
+- Reach(robot_id, cell_id) : moves robot arm to the cell. Must be called before Pick/Place.
+- Pick(robot_id)            : picks up item at robot's current cell.
+- Place(robot_id)           : places held item at robot's current cell.
+
+## Condition Nodes
+- ItemAt(item_id, cell_id)           : SUCCESS if item is at cell and not held.
+- IsHolding(robot_id, item_id)       : SUCCESS if robot is holding the item.
+- IsRobotAt(robot_id, cell_id)       : SUCCESS when the robot's arm is currently at the specified cell after a successful Reach action. Use it after Reach to confirm arrival before Pick or Place.
+- IsCollisionFree(robot_id, cell_id) : SUCCESS if it is safe for robot to enter the cell. FAILS if another robot is already targeting the same cell, or if robot is holding an item and the target cell already contains another item.
+- AllGoalsSatisfied()                : SUCCESS if all items are at their goal cells.
+- IsGoalSatisfied(item_id)           : SUCCESS if the specified item is at its goal cell.
+
+## Control Nodes
+- Sequence              : runs children left-to-right; stops on first FAILURE.
+- Fallback              : runs children left-to-right; stops on first SUCCESS.
+- ReactiveSequence      : like Sequence but re-evaluates from first child every tick.
+- ReactiveFallback      : like Fallback but re-evaluates from first child every tick.
+- Parallel(success_count): ticks ALL children every tick; returns SUCCESS when success_count children succeed.

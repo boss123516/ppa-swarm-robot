@@ -1,0 +1,16 @@
+## Behavior Tree XML Rules
+- Root element: <root BTCPP_format="4">
+- Single BehaviorTree child: <BehaviorTree ID="robot-grid-llm">
+- Leaf nodes are self-closing with attributes: <Reach robot_id="R0" cell_id="1,1"/>
+- End with <TreeNodesModel> listing all used node IDs
+
+## Design Rules
+1. Wrap the entire tree in <ReactiveFallback> with <AllGoalsSatisfied/> as the first child.
+2. For every Reach action, place <IsCollisionFree robot_id="..." cell_id="..."/> immediately BEFORE it as a pre-condition.
+3. Use <IsRobotAt robot_id="..." cell_id="..."/> immediately AFTER <Reach> to confirm that the robot has reached the target cell before Pick or Place.
+   Recommended Pick pattern: ItemAt -> IsCollisionFree -> Reach -> IsRobotAt -> Pick.
+   Recommended Place pattern: IsHolding -> IsCollisionFree -> Reach -> IsRobotAt -> Place.
+4. When there are 2 or more items to move, always wrap each item's full subtree in <Parallel success_count="N"> (one branch per item). Do NOT use Sequential based on robot overlap.
+5. If a robot cannot safely enter a cell, IsCollisionFree returns FAILURE and that branch pauses — the item stays in place until the cell is free. Do not pre-plan around this; let IsCollisionFree handle it at runtime.
+6. Do NOT have two robots target the same cell at the same time (IsCollisionFree enforces this).
+7. Plan relay paths yourself: if no single robot covers both start and goal, route through an intermediate cell reachable by two robots.

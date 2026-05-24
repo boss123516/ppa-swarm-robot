@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Results / generated XMLs
+pybt_ros_grid_project/scenarios/**/results/
+
+# ROS2 build artifacts
+pybt_ros_grid_project/ros2_ws/build/
+pybt_ros_grid_project/ros2_ws/install/
+pybt_ros_grid_project/ros2_ws/log/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Claude
+.claude/

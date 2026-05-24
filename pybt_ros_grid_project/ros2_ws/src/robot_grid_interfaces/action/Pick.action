@@ -1,0 +1,10 @@
+string robot_id
+---
+bool success
+string item_id
+string message
+---
+string phase
+string robot_id
+string item_id
+float32 progress

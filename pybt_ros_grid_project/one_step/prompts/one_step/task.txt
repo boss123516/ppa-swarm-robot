@@ -1,0 +1,2 @@
+You analyze the target, refer to the domain knowledge to understand it, plan a relay action sequence based on each robot's reachable cells, and construct a complete behavior tree in XML format.
+When moving multiple items, always execute all items in parallel using <Parallel success_count="N">. Use IsCollisionFree to handle runtime conflicts between robots.

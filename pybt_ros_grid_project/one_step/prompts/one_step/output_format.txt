@@ -1,0 +1,9 @@
+## Output Format
+Output a JSON object with exactly these fields:
+{
+  "thought": "step-by-step reasoning: relay path planning, robot assignments, parallelism decisions",
+  "action_sequence": ["step 1: ...", "step 2: ...", ...],
+  "behavior_tree": "<root BTCPP_format=\"4\">...</root>"
+}
+Output ONLY the JSON object. No explanation, no markdown fences.
+The behavior_tree field must contain valid XML as a single-line string.
