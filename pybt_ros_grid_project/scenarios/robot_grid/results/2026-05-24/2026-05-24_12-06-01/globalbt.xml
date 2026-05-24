@@ -1,0 +1,128 @@
+<?xml version="1.0" ?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="main_tree">
+    <ReactiveFallback>
+      <AllGoalsSatisfied/>
+      <Parallel>
+        <ReactiveFallback>
+          <ItemAt node_id="ItemAt_0,1_dummy0"/>
+          <ReactiveSequence>
+            <ReactiveFallback>
+              <IsHolding node_id="IsHolding_dummy0_R0"/>
+              <ReactiveSequence>
+                <ItemAt node_id="ItemAt_1,1_dummy0"/>
+                <ReactiveFallback>
+                  <IsRobotAt node_id="IsRobotAt_1,1_R0"/>
+                  <ReactiveSequence>
+                    <IsCollisionFree node_id="IsCollisionFree_1,1_R0"/>
+                    <Reach/>
+                  </ReactiveSequence>
+                </ReactiveFallback>
+                <Pick/>
+              </ReactiveSequence>
+            </ReactiveFallback>
+            <ReactiveFallback>
+              <IsRobotAt node_id="IsRobotAt_0,1_R0"/>
+              <ReactiveSequence>
+                <IsCollisionFree node_id="IsCollisionFree_0,1_R0"/>
+                <Reach/>
+              </ReactiveSequence>
+            </ReactiveFallback>
+            <Place/>
+          </ReactiveSequence>
+        </ReactiveFallback>
+        <ReactiveFallback>
+          <ItemAt node_id="ItemAt_3,3_purple_box"/>
+          <ReactiveSequence>
+            <ReactiveFallback>
+              <IsHolding node_id="IsHolding_purple_box_R8"/>
+              <ReactiveSequence>
+                <ReactiveFallback>
+                  <ItemAt node_id="ItemAt_2,2_purple_box"/>
+                  <ReactiveSequence>
+                    <ReactiveFallback>
+                      <IsHolding node_id="IsHolding_purple_box_R4"/>
+                      <ReactiveSequence>
+                        <ReactiveFallback>
+                          <ItemAt node_id="ItemAt_1,1_purple_box"/>
+                          <ReactiveSequence>
+                            <ReactiveFallback>
+                              <IsHolding node_id="IsHolding_purple_box_R0"/>
+                              <ReactiveSequence>
+                                <ItemAt node_id="ItemAt_0,0_purple_box"/>
+                                <ReactiveFallback>
+                                  <IsRobotAt node_id="IsRobotAt_0,0_R0"/>
+                                  <ReactiveSequence>
+                                    <IsCollisionFree node_id="IsCollisionFree_0,0_R0"/>
+                                    <Reach/>
+                                  </ReactiveSequence>
+                                </ReactiveFallback>
+                                <Pick/>
+                              </ReactiveSequence>
+                            </ReactiveFallback>
+                            <ReactiveFallback>
+                              <IsRobotAt node_id="IsRobotAt_1,1_R0"/>
+                              <ReactiveSequence>
+                                <IsCollisionFree node_id="IsCollisionFree_1,1_R0"/>
+                                <Reach/>
+                              </ReactiveSequence>
+                            </ReactiveFallback>
+                            <Place/>
+                          </ReactiveSequence>
+                        </ReactiveFallback>
+                        <ReactiveFallback>
+                          <IsRobotAt node_id="IsRobotAt_1,1_R4"/>
+                          <ReactiveSequence>
+                            <IsCollisionFree node_id="IsCollisionFree_1,1_R4"/>
+                            <Reach/>
+                          </ReactiveSequence>
+                        </ReactiveFallback>
+                        <Pick/>
+                      </ReactiveSequence>
+                    </ReactiveFallback>
+                    <ReactiveFallback>
+                      <IsRobotAt node_id="IsRobotAt_2,2_R4"/>
+                      <ReactiveSequence>
+                        <IsCollisionFree node_id="IsCollisionFree_2,2_R4"/>
+                        <Reach/>
+                      </ReactiveSequence>
+                    </ReactiveFallback>
+                    <Place/>
+                  </ReactiveSequence>
+                </ReactiveFallback>
+                <ReactiveFallback>
+                  <IsRobotAt node_id="IsRobotAt_2,2_R8"/>
+                  <ReactiveSequence>
+                    <IsCollisionFree node_id="IsCollisionFree_2,2_R8"/>
+                    <Reach/>
+                  </ReactiveSequence>
+                </ReactiveFallback>
+                <Pick/>
+              </ReactiveSequence>
+            </ReactiveFallback>
+            <ReactiveFallback>
+              <IsRobotAt node_id="IsRobotAt_3,3_R8"/>
+              <ReactiveSequence>
+                <IsCollisionFree node_id="IsCollisionFree_3,3_R8"/>
+                <Reach/>
+              </ReactiveSequence>
+            </ReactiveFallback>
+            <Place/>
+          </ReactiveSequence>
+        </ReactiveFallback>  
+      </Parallel>           
+    </ReactiveFallback>      
+  </BehaviorTree>
+
+  <TreeNodesModel>
+    <Action ID="Pick"/>
+    <Action ID="Place"/>
+    <Action ID="Reach"/>
+    <Condition ID="AllGoalsSatisfied" editable="true"/>
+    <Condition ID="IsCollisionFree" editable="true"/>
+    <Condition ID="IsHolding" editable="true"/>
+    <Condition ID="IsRobotAt" editable="true"/>
+    <Condition ID="ItemAt" editable="true"/>
+  </TreeNodesModel>
+
+</root>

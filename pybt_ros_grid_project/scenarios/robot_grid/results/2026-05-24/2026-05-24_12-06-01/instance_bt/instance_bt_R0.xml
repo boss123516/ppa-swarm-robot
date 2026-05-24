@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="instance_bt_R0">
+    <Sequence>
+      <ReactiveFallback>
+        <ItemAt node_id="ItemAt_0,1_dummy0"/>
+        <ReactiveSequence>
+          <ReactiveFallback>
+            <IsHolding node_id="IsHolding_dummy0_R0"/>
+            <ReactiveSequence>
+              <ItemAt node_id="ItemAt_1,1_dummy0"/>
+              <ReactiveFallback>
+                <IsRobotAt node_id="IsRobotAt_1,1_R0"/>
+                <ReactiveSequence>
+                  <IsCollisionFree node_id="IsCollisionFree_1,1_R0"/>
+                  <Reach/>
+                </ReactiveSequence>
+              </ReactiveFallback>
+              <Pick/>
+            </ReactiveSequence>
+          </ReactiveFallback>
+          <ReactiveFallback>
+            <IsRobotAt node_id="IsRobotAt_0,1_R0"/>
+            <ReactiveSequence>
+              <IsCollisionFree node_id="IsCollisionFree_0,1_R0"/>
+              <Reach/>
+            </ReactiveSequence>
+          </ReactiveFallback>
+          <Place/>
+        </ReactiveSequence>
+      </ReactiveFallback>
+      <ReactiveFallback>
+        <ItemAt node_id="ItemAt_1,1_purple_box"/>
+        <ReactiveSequence>
+          <ReactiveFallback>
+            <IsHolding node_id="IsHolding_purple_box_R0"/>
+            <ReactiveSequence>
+              <ItemAt node_id="ItemAt_0,0_purple_box"/>
+              <ReactiveFallback>
+                <IsRobotAt node_id="IsRobotAt_0,0_R0"/>
+                <ReactiveSequence>
+                  <IsCollisionFree node_id="IsCollisionFree_0,0_R0"/>
+                  <Reach/>
+                </ReactiveSequence>
+              </ReactiveFallback>
+              <Pick/>
+            </ReactiveSequence>
+          </ReactiveFallback>
+          <ReactiveFallback>
+            <IsRobotAt node_id="IsRobotAt_1,1_R0"/>
+            <ReactiveSequence>
+              <IsCollisionFree node_id="IsCollisionFree_1,1_R0"/>
+              <Reach/>
+            </ReactiveSequence>
+          </ReactiveFallback>
+          <Place/>
+        </ReactiveSequence>
+      </ReactiveFallback>
+    </Sequence>
+  </BehaviorTree>
+</root>

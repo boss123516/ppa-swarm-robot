@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="instance_bt_R8">
+    <ReactiveFallback>
+      <ItemAt node_id="ItemAt_3,3_purple_box"/>
+      <ReactiveSequence>
+        <ReactiveFallback>
+          <IsHolding node_id="IsHolding_purple_box_R8"/>
+          <ReactiveSequence>
+            <ItemAt node_id="ItemAt_2,2_purple_box"/>
+            <ReactiveFallback>
+              <IsRobotAt node_id="IsRobotAt_2,2_R8"/>
+              <ReactiveSequence>
+                <IsCollisionFree node_id="IsCollisionFree_2,2_R8"/>
+                <Reach/>
+              </ReactiveSequence>
+            </ReactiveFallback>
+            <Pick/>
+          </ReactiveSequence>
+        </ReactiveFallback>
+        <ReactiveFallback>
+          <IsRobotAt node_id="IsRobotAt_3,3_R8"/>
+          <ReactiveSequence>
+            <IsCollisionFree node_id="IsCollisionFree_3,3_R8"/>
+            <Reach/>
+          </ReactiveSequence>
+        </ReactiveFallback>
+        <Place/>
+      </ReactiveSequence>
+    </ReactiveFallback>
+  </BehaviorTree>
+</root>
